@@ -8,7 +8,9 @@
     "test:headed": "playwright test --headed",
     "test:mobile": "playwright test --project=mobile",
     "report": "playwright show-report",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "regression": "playwright test --grep @regression",
+    "smoke": "playwright test --grep @smoke"
   },
   "keywords": [],
   "author": "",

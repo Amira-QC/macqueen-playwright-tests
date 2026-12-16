@@ -51,7 +51,10 @@ export class BasePage {
 
   async open(path: string) {
     await this.registerPopupHandlers();
-    await this.page.goto(path);
+    // 'load' can hang on slow third-party scripts; the app itself is ready after DOMContentLoaded + hydration
+    await this.page.goto(path, { waitUntil: 'domcontentloaded' });
+    // wait for hydration ('load'), but don't fail if a slow third-party script delays it
+    await this.page.waitForLoadState('load', { timeout: 30_000 }).catch(() => {});
   }
 
   /**
@@ -65,6 +68,17 @@ export class BasePage {
       if (!url.test(this.page.url())) await target.click({ timeout: 5_000 }).catch(() => {});
       await expect(this.page).toHaveURL(url, { timeout: 5_000 });
     }, `clicking should navigate to ${url}`).toPass({ timeout: 45_000 });
+  }
+
+  /** Same idea as clickAndWaitForURL for in-page effects: click, run the check, re-click if the first click was lost. */
+  async clickAndAssert(target: Locator, check: () => Promise<void>) {
+    let clicked = false;
+    await expect(async () => {
+      if (clicked) { try { await check(); return; } catch { /* re-click below */ } }
+      await target.click({ timeout: 5_000 });
+      clicked = true;
+      await check();
+    }).toPass({ timeout: 30_000 });
   }
 
   async switchCurrency(code: string) {

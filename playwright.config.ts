@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Local secrets for login/payment tests (file is git-ignored). Missing file is fine.
+try { process.loadEnvFile('.env'); } catch { /* no .env */ }
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -8,7 +11,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 4,
   timeout: 90_000,
   expect: { timeout: 15_000 },
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['list'], ['html', { open: 'never' }], ['./reporters/tc-report.ts']],
   use: {
     baseURL: process.env.BASE_URL ?? 'https://v5.macqueen.co',
     locale: 'en-US',

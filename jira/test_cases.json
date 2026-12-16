@@ -1,0 +1,1909 @@
+[
+ {
+  "id": "TC-001",
+  "area": "Header",
+  "title": "checks the header elements are displayed",
+  "summary": "B2C User || Header || user checks the header elements are displayed",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website"
+  ],
+  "expected": "Header shows the MacQueen logo, Offers, Loyalty, Black, My booking, theme switch (Light/Dark), currency (SAR), language (EN/AR) and Sign in",
+  "description": "1. Given the user opens the MacQueen website — Expected: Header shows the MacQueen logo, Offers, Loyalty, Black, My booking, theme switch (Light/Dark), currency (SAR), language (EN/AR) and Sign in\n"
+ },
+ {
+  "id": "TC-002",
+  "area": "Header",
+  "title": "checks the Offers link navigates to the offers page",
+  "summary": "B2C User || Header || user checks the Offers link navigates to the offers page",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks Offers in the header"
+  ],
+  "expected": "User lands on /en/offers and the 'Current offers' page is displayed",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks Offers in the header — Expected: User lands on /en/offers and the 'Current offers' page is displayed\n"
+ },
+ {
+  "id": "TC-003",
+  "area": "Header",
+  "title": "checks the Loyalty link navigates to the loyalty page",
+  "summary": "B2C User || Header || user checks the Loyalty link navigates to the loyalty page",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks Loyalty in the header"
+  ],
+  "expected": "User lands on /en/loyalty and the loyalty program page is displayed",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks Loyalty in the header — Expected: User lands on /en/loyalty and the loyalty program page is displayed\n"
+ },
+ {
+  "id": "TC-004",
+  "area": "Header",
+  "title": "checks the Black button functionality",
+  "summary": "B2C User || Header || user checks the Black button functionality",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks Black in the header"
+  ],
+  "expected": "The MacQueen Black page/section opens (currently /en/black redirects to the home page)",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks Black in the header — Expected: The MacQueen Black page/section opens (currently /en/black redirects to the home page)\n"
+ },
+ {
+  "id": "TC-005",
+  "area": "Header",
+  "title": "checks My booking as a guest user",
+  "summary": "B2C User || Header || user checks My booking as a guest user",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website without logging in",
+   "user clicks My booking in the header"
+  ],
+  "expected": "User is redirected to the login page and after login lands on My bookings",
+  "description": "1. Given the user opens the MacQueen website without logging in\n2. user clicks My booking in the header — Expected: User is redirected to the login page and after login lands on My bookings\n"
+ },
+ {
+  "id": "TC-006",
+  "area": "Header",
+  "title": "checks the Sign in button navigates to the login page",
+  "summary": "B2C User || Header || user checks the Sign in button navigates to the login page",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks Sign in"
+  ],
+  "expected": "User lands on /en/login with the 'Access to your account' screen",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks Sign in — Expected: User lands on /en/login with the 'Access to your account' screen\n"
+ },
+ {
+  "id": "TC-007",
+  "area": "Header",
+  "title": "checks the logo returns to the home page",
+  "summary": "B2C User || Header || user checks the logo returns to the home page",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user navigates to any inner page (e.g. Offers)",
+   "user clicks the MacQueen logo"
+  ],
+  "expected": "User returns to the home page",
+  "description": "1. Given the user opens the MacQueen website\n2. user navigates to any inner page (e.g. Offers)\n3. user clicks the MacQueen logo — Expected: User returns to the home page\n"
+ },
+ {
+  "id": "TC-008",
+  "area": "Header",
+  "title": "checks the header on a mobile viewport",
+  "summary": "B2C User || Header || user checks the header on a mobile viewport",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website on a mobile device (or 375px width)"
+  ],
+  "expected": "Header is responsive, all items are reachable (menu), no horizontal scroll",
+  "description": "1. Given the user opens the MacQueen website on a mobile device (or 375px width) — Expected: Header is responsive, all items are reachable (menu), no horizontal scroll\n"
+ },
+ {
+  "id": "TC-009",
+  "area": "Language",
+  "title": "switches the language from English to Arabic",
+  "summary": "B2C User || Language || user switches the language from English to Arabic",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website in English",
+   "user clicks AR in the language switch"
+  ],
+  "expected": "Page content is translated to Arabic, layout is RTL (dir=rtl, lang=ar) and the URL drops the /en prefix",
+  "description": "1. Given the user opens the MacQueen website in English\n2. user clicks AR in the language switch — Expected: Page content is translated to Arabic, layout is RTL (dir=rtl, lang=ar) and the URL drops the /en prefix\n"
+ },
+ {
+  "id": "TC-010",
+  "area": "Language",
+  "title": "switches the language from Arabic back to English",
+  "summary": "B2C User || Language || user switches the language from Arabic back to English",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website in Arabic",
+   "user clicks EN in the language switch"
+  ],
+  "expected": "Page content is in English, layout is LTR and the URL has the /en prefix",
+  "description": "1. Given the user opens the MacQueen website in Arabic\n2. user clicks EN in the language switch — Expected: Page content is in English, layout is LTR and the URL has the /en prefix\n"
+ },
+ {
+  "id": "TC-011",
+  "area": "Language",
+  "title": "checks the selected language persists after refresh",
+  "summary": "B2C User || Language || user checks the selected language persists after refresh",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user switches to Arabic",
+   "user refreshes the page"
+  ],
+  "expected": "Page stays in Arabic",
+  "description": "1. Given the user opens the MacQueen website\n2. user switches to Arabic\n3. user refreshes the page — Expected: Page stays in Arabic\n"
+ },
+ {
+  "id": "TC-012",
+  "area": "Language",
+  "title": "checks switching language keeps the current page",
+  "summary": "B2C User || Language || user checks switching language keeps the current page",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens the Offers page",
+   "user switches to Arabic"
+  ],
+  "expected": "User stays on the Offers page, shown in Arabic",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens the Offers page\n3. user switches to Arabic — Expected: User stays on the Offers page, shown in Arabic\n"
+ },
+ {
+  "id": "TC-013",
+  "area": "Currency",
+  "title": "checks the currency menu lists the supported currencies",
+  "summary": "B2C User || Currency || user checks the currency menu lists the supported currencies",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks the currency button (SAR)"
+  ],
+  "expected": "Menu lists SAR, AED, QAR, BHD, KWD, OMR, GBP, EUR and USD with their full names",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks the currency button (SAR) — Expected: Menu lists SAR, AED, QAR, BHD, KWD, OMR, GBP, EUR and USD with their full names\n"
+ },
+ {
+  "id": "TC-014",
+  "area": "Currency",
+  "title": "changes the currency and prices update",
+  "summary": "B2C User || Currency || user changes the currency and prices update",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user changes the currency to USD",
+   "user searches for a destination and opens a hotel"
+  ],
+  "expected": "Header shows USD and all prices on listing, hotel details and checkout are shown in USD",
+  "description": "1. Given the user opens the MacQueen website\n2. user changes the currency to USD\n3. user searches for a destination and opens a hotel — Expected: Header shows USD and all prices on listing, hotel details and checkout are shown in USD\n"
+ },
+ {
+  "id": "TC-015",
+  "area": "Currency",
+  "title": "checks the selected currency persists",
+  "summary": "B2C User || Currency || user checks the selected currency persists",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user changes the currency to AED",
+   "user refreshes the page and navigates to another page"
+  ],
+  "expected": "AED remains selected",
+  "description": "1. Given the user opens the MacQueen website\n2. user changes the currency to AED\n3. user refreshes the page and navigates to another page — Expected: AED remains selected\n"
+ },
+ {
+  "id": "TC-016",
+  "area": "Theme",
+  "title": "switches the theme to Dark",
+  "summary": "B2C User || Theme || user switches the theme to Dark",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks the Dark (moon) icon"
+  ],
+  "expected": "Dark is selected and the whole site switches to the dark color scheme",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks the Dark (moon) icon — Expected: Dark is selected and the whole site switches to the dark color scheme\n"
+ },
+ {
+  "id": "TC-017",
+  "area": "Theme",
+  "title": "switches the theme back to Light",
+  "summary": "B2C User || Theme || user switches the theme back to Light",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user selects Dark theme",
+   "user clicks the Light (sun) icon"
+  ],
+  "expected": "Light is selected and the site returns to the light color scheme",
+  "description": "1. Given the user opens the MacQueen website\n2. user selects Dark theme\n3. user clicks the Light (sun) icon — Expected: Light is selected and the site returns to the light color scheme\n"
+ },
+ {
+  "id": "TC-018",
+  "area": "Theme",
+  "title": "checks the selected theme persists after refresh",
+  "summary": "B2C User || Theme || user checks the selected theme persists after refresh",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user selects Dark theme",
+   "user refreshes the page"
+  ],
+  "expected": "Dark theme is still applied",
+  "description": "1. Given the user opens the MacQueen website\n2. user selects Dark theme\n3. user refreshes the page — Expected: Dark theme is still applied\n"
+ },
+ {
+  "id": "TC-019",
+  "area": "Home",
+  "title": "checks the hero heading and subtitle",
+  "summary": "B2C User || Home || user checks the hero heading and subtitle",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website"
+  ],
+  "expected": "Hero shows 'Hotels worldwide — The better deal, already found' and the four/five-star subtitle (Arabic equivalent in AR)",
+  "description": "1. Given the user opens the MacQueen website — Expected: Hero shows 'Hotels worldwide — The better deal, already found' and the four/five-star subtitle (Arabic equivalent in AR)\n"
+ },
+ {
+  "id": "TC-020",
+  "area": "Home",
+  "title": "checks the Featured hotels carousel navigation",
+  "summary": "B2C User || Home || user checks the Featured hotels carousel navigation",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks Next on the Featured hotels carousel"
+  ],
+  "expected": "Carousel moves to the next hotel; each card shows rating label, score, hotel name and city",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks Next on the Featured hotels carousel — Expected: Carousel moves to the next hotel; each card shows rating label, score, hotel name and city\n"
+ },
+ {
+  "id": "TC-021",
+  "area": "Home",
+  "title": "clicks a featured hotel",
+  "summary": "B2C User || Home || user clicks a featured hotel",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks a hotel in Featured hotels"
+  ],
+  "expected": "User lands on that hotel's Hotel Details page with the default dates and guests",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks a hotel in Featured hotels — Expected: User lands on that hotel's Hotel Details page with the default dates and guests\n"
+ },
+ {
+  "id": "TC-022",
+  "area": "Home",
+  "title": "checks the Popular hotels in Saudi Arabia city tabs",
+  "summary": "B2C User || Home || user checks the Popular hotels in Saudi Arabia city tabs",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks a city tab (e.g. Riyadh)"
+  ],
+  "expected": "Selected tab is highlighted and the hotels list updates to hotels in that city",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks a city tab (e.g. Riyadh) — Expected: Selected tab is highlighted and the hotels list updates to hotels in that city\n"
+ },
+ {
+  "id": "TC-023",
+  "area": "Home",
+  "title": "checks the Popular hotels carousel Next and Previous buttons",
+  "summary": "B2C User || Home || user checks the Popular hotels carousel Next and Previous buttons",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks Next then Previous on Popular hotels in Saudi Arabia"
+  ],
+  "expected": "List scrolls forward/back; Previous is disabled at the start",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks Next then Previous on Popular hotels in Saudi Arabia — Expected: List scrolls forward/back; Previous is disabled at the start\n"
+ },
+ {
+  "id": "TC-024",
+  "area": "Home",
+  "title": "clicks a popular hotel card",
+  "summary": "B2C User || Home || user clicks a popular hotel card",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks a hotel card in Popular hotels in Saudi Arabia"
+  ],
+  "expected": "User lands on the correct Hotel Details page",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks a hotel card in Popular hotels in Saudi Arabia — Expected: User lands on the correct Hotel Details page\n"
+ },
+ {
+  "id": "TC-025",
+  "area": "Home",
+  "title": "checks the Trending destinations cards",
+  "summary": "B2C User || Home || user checks the Trending destinations cards",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks a destination in Trending destinations"
+  ],
+  "expected": "User lands on the search results for that destination; card shows hotels count and country",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks a destination in Trending destinations — Expected: User lands on the search results for that destination; card shows hotels count and country\n"
+ },
+ {
+  "id": "TC-026",
+  "area": "Home",
+  "title": "checks the Stays for every kind of trip tabs",
+  "summary": "B2C User || Home || user checks the Stays for every kind of trip tabs",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user switches between Family getaways and Beach"
+  ],
+  "expected": "Selected tab is highlighted and destinations update",
+  "description": "1. Given the user opens the MacQueen website\n2. user switches between Family getaways and Beach — Expected: Selected tab is highlighted and destinations update\n"
+ },
+ {
+  "id": "TC-027",
+  "area": "Home",
+  "title": "checks the Popular hotels worldwide tabs",
+  "summary": "B2C User || Home || user checks the Popular hotels worldwide tabs",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user switches between All, GCC and other tabs"
+  ],
+  "expected": "Hotels list updates per tab (note: a tab is currently labelled 'New Contenet' — typo)",
+  "description": "1. Given the user opens the MacQueen website\n2. user switches between All, GCC and other tabs — Expected: Hotels list updates per tab (note: a tab is currently labelled 'New Contenet' — typo)\n"
+ },
+ {
+  "id": "TC-028",
+  "area": "Home",
+  "title": "checks the Why book with MacQueen section",
+  "summary": "B2C User || Home || user checks the Why book with MacQueen section",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user scrolls to Why book with MacQueen"
+  ],
+  "expected": "Fixed Prices, Exclusive Offers, Free cancellation, Luxury Stay and the stats (3M+, 6M+, 24/7, 4–5) are displayed",
+  "description": "1. Given the user opens the MacQueen website\n2. user scrolls to Why book with MacQueen — Expected: Fixed Prices, Exclusive Offers, Free cancellation, Luxury Stay and the stats (3M+, 6M+, 24/7, 4–5) are displayed\n"
+ },
+ {
+  "id": "TC-029",
+  "area": "Home",
+  "title": "checks the app download section links",
+  "summary": "B2C User || Home || user checks the app download section links",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user scrolls to 'Your trip, always in your pocket'",
+   "user clicks App Store and Google Play"
+  ],
+  "expected": "Correct store pages open in a new tab",
+  "description": "1. Given the user opens the MacQueen website\n2. user scrolls to 'Your trip, always in your pocket'\n3. user clicks App Store and Google Play — Expected: Correct store pages open in a new tab\n"
+ },
+ {
+  "id": "TC-030",
+  "area": "Home",
+  "title": "checks the Share & Earn referral popup",
+  "summary": "B2C User || Home || user checks the Share & Earn referral popup",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website for the first time",
+   "user waits for the 'Share the Joy & Earn 100 SAR' popup",
+   "user clicks Maybe later and refreshes"
+  ],
+  "expected": "Popup is dismissed and does not appear again",
+  "description": "1. Given the user opens the MacQueen website for the first time\n2. user waits for the 'Share the Joy & Earn 100 SAR' popup\n3. user clicks Maybe later and refreshes — Expected: Popup is dismissed and does not appear again\n"
+ },
+ {
+  "id": "TC-031",
+  "area": "Home",
+  "title": "checks the Share & Earn button",
+  "summary": "B2C User || Home || user checks the Share & Earn button",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks Share & Earn in the referral popup"
+  ],
+  "expected": "Guest is asked to log in; logged-in user sees the referral link/share options",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks Share & Earn in the referral popup — Expected: Guest is asked to log in; logged-in user sees the referral link/share options\n"
+ },
+ {
+  "id": "TC-032",
+  "area": "Home",
+  "title": "checks the Enable notifications prompt",
+  "summary": "B2C User || Home || user checks the Enable notifications prompt",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website for the first time",
+   "user clicks Later",
+   "user refreshes"
+  ],
+  "expected": "Prompt closes and does not reappear; clicking Enable triggers the browser permission request",
+  "description": "1. Given the user opens the MacQueen website for the first time\n2. user clicks Later\n3. user refreshes — Expected: Prompt closes and does not reappear; clicking Enable triggers the browser permission request\n"
+ },
+ {
+  "id": "TC-033",
+  "area": "Home",
+  "title": "checks the chat widget",
+  "summary": "B2C User || Home || user checks the chat widget",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks the chat button (Open chat window)"
+  ],
+  "expected": "Support chat window opens and can be closed",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks the chat button (Open chat window) — Expected: Support chat window opens and can be closed\n"
+ },
+ {
+  "id": "TC-034",
+  "area": "Search Form",
+  "title": "searches without selecting a destination",
+  "summary": "B2C User || Search Form || user searches without selecting a destination",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks Search without choosing a destination"
+  ],
+  "expected": "Error 'Type a direction to begin your search.' is shown under Where and no navigation happens",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks Search without choosing a destination — Expected: Error 'Type a direction to begin your search.' is shown under Where and no navigation happens\n"
+ },
+ {
+  "id": "TC-035",
+  "area": "Search Form",
+  "title": "types text without selecting a suggestion",
+  "summary": "B2C User || Search Form || user types text without selecting a suggestion",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user types 'Dubai' in Where but does not pick a suggestion",
+   "user clicks Search"
+  ],
+  "expected": "Validation error is shown; the user must select a suggestion",
+  "description": "1. Given the user opens the MacQueen website\n2. user types 'Dubai' in Where but does not pick a suggestion\n3. user clicks Search — Expected: Validation error is shown; the user must select a suggestion\n"
+ },
+ {
+  "id": "TC-036",
+  "area": "Search Form",
+  "title": "checks destination autocomplete suggestions",
+  "summary": "B2C User || Search Form || user checks destination autocomplete suggestions",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user types 'Dub' in Where"
+  ],
+  "expected": "Suggestions show cities (e.g. 'Dubai, United Arab Emirates') and hotels matching the text",
+  "description": "1. Given the user opens the MacQueen website\n2. user types 'Dub' in Where — Expected: Suggestions show cities (e.g. 'Dubai, United Arab Emirates') and hotels matching the text\n"
+ },
+ {
+  "id": "TC-037",
+  "area": "Search Form",
+  "title": "searches for a destination that does not exist",
+  "summary": "B2C User || Search Form || user searches for a destination that does not exist",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user types 'qwertyxyz' in Where"
+  ],
+  "expected": "A no-results message is shown in the suggestions",
+  "description": "1. Given the user opens the MacQueen website\n2. user types 'qwertyxyz' in Where — Expected: A no-results message is shown in the suggestions\n"
+ },
+ {
+  "id": "TC-038",
+  "area": "Search Form",
+  "title": "selects a hotel from autocomplete",
+  "summary": "B2C User || Search Form || user selects a hotel from autocomplete",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user types a hotel name and selects it from suggestions",
+   "user clicks Search"
+  ],
+  "expected": "User lands on that hotel's details page",
+  "description": "1. Given the user opens the MacQueen website\n2. user types a hotel name and selects it from suggestions\n3. user clicks Search — Expected: User lands on that hotel's details page\n"
+ },
+ {
+  "id": "TC-039",
+  "area": "Search Form",
+  "title": "checks the default dates",
+  "summary": "B2C User || Search Form || user checks the default dates",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website"
+  ],
+  "expected": "When shows a default check-in/check-out (1 night) in the future",
+  "description": "1. Given the user opens the MacQueen website — Expected: When shows a default check-in/check-out (1 night) in the future\n"
+ },
+ {
+  "id": "TC-040",
+  "area": "Search Form",
+  "title": "checks past dates are disabled in the calendar",
+  "summary": "B2C User || Search Form || user checks past dates are disabled in the calendar",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens When"
+  ],
+  "expected": "Dates before today cannot be selected",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens When — Expected: Dates before today cannot be selected\n"
+ },
+ {
+  "id": "TC-041",
+  "area": "Search Form",
+  "title": "selects a check-in and check-out date range",
+  "summary": "B2C User || Search Form || user selects a check-in and check-out date range",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens When and selects check-in then check-out"
+  ],
+  "expected": "Range is highlighted, nights count updates (e.g. '3 nights (…)') and When shows the new dates",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens When and selects check-in then check-out — Expected: Range is highlighted, nights count updates (e.g. '3 nights (…)') and When shows the new dates\n"
+ },
+ {
+  "id": "TC-042",
+  "area": "Search Form",
+  "title": "navigates between calendar months",
+  "summary": "B2C User || Search Form || user navigates between calendar months",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens When and clicks Next / Previous"
+  ],
+  "expected": "Calendar moves month by month; cannot go before the current month",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens When and clicks Next / Previous — Expected: Calendar moves month by month; cannot go before the current month\n"
+ },
+ {
+  "id": "TC-043",
+  "area": "Search Form",
+  "title": "checks the maximum number of nights",
+  "summary": "B2C User || Search Form || user checks the maximum number of nights",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user tries to select a range longer than the allowed maximum"
+  ],
+  "expected": "User cannot exceed the maximum stay length and a message explains the limit",
+  "description": "1. Given the user opens the MacQueen website\n2. user tries to select a range longer than the allowed maximum — Expected: User cannot exceed the maximum stay length and a message explains the limit\n"
+ },
+ {
+  "id": "TC-044",
+  "area": "Search Form",
+  "title": "checks the adults counter",
+  "summary": "B2C User || Search Form || user checks the adults counter",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Who and clicks Increase/Decrease Adults"
+  ],
+  "expected": "Count updates in the field; adults cannot go below 1",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Who and clicks Increase/Decrease Adults — Expected: Count updates in the field; adults cannot go below 1\n"
+ },
+ {
+  "id": "TC-045",
+  "area": "Search Form",
+  "title": "adds children and selects their ages",
+  "summary": "B2C User || Search Form || user adds children and selects their ages",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Who and clicks Increase Children",
+   "user selects the child's age"
+  ],
+  "expected": "Child age selector appears per child; search cannot proceed without ages; field shows the children count",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Who and clicks Increase Children\n3. user selects the child's age — Expected: Child age selector appears per child; search cannot proceed without ages; field shows the children count\n"
+ },
+ {
+  "id": "TC-046",
+  "area": "Search Form",
+  "title": "adds and removes rooms",
+  "summary": "B2C User || Search Form || user adds and removes rooms",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Who and clicks Add Room",
+   "user removes the added room"
+  ],
+  "expected": "A new room block with its own adults/children appears and can be removed; field shows rooms count",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Who and clicks Add Room\n3. user removes the added room — Expected: A new room block with its own adults/children appears and can be removed; field shows rooms count\n"
+ },
+ {
+  "id": "TC-047",
+  "area": "Search Form",
+  "title": "checks the maximum guests and rooms limits",
+  "summary": "B2C User || Search Form || user checks the maximum guests and rooms limits",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user keeps increasing adults, children and rooms"
+  ],
+  "expected": "Increase buttons are disabled at the maximum allowed values",
+  "description": "1. Given the user opens the MacQueen website\n2. user keeps increasing adults, children and rooms — Expected: Increase buttons are disabled at the maximum allowed values\n"
+ },
+ {
+  "id": "TC-048",
+  "area": "Search Form",
+  "title": "searches with valid data",
+  "summary": "B2C User || Search Form || user searches with valid data",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user selects a destination, dates and guests",
+   "user clicks Search"
+  ],
+  "expected": "User lands on the results page; destination, dates and guests are kept in the results search bar",
+  "description": "1. Given the user opens the MacQueen website\n2. user selects a destination, dates and guests\n3. user clicks Search — Expected: User lands on the results page; destination, dates and guests are kept in the results search bar\n"
+ },
+ {
+  "id": "TC-049",
+  "area": "Search Results",
+  "title": "checks results finish loading",
+  "summary": "B2C User || Search Results || user checks results finish loading",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai"
+  ],
+  "expected": "Loading state ('Searching hotels in Dubai...') is replaced by hotel results within an acceptable time (currently stuck — bug)",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai — Expected: Loading state ('Searching hotels in Dubai...') is replaced by hotel results within an acceptable time (currently stuck — bug)\n"
+ },
+ {
+  "id": "TC-050",
+  "area": "Search Results",
+  "title": "checks the results count and heading",
+  "summary": "B2C User || Search Results || user checks the results count and heading",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai"
+  ],
+  "expected": "Heading shows the number of properties found in the destination",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai — Expected: Heading shows the number of properties found in the destination\n"
+ },
+ {
+  "id": "TC-051",
+  "area": "Search Results",
+  "title": "checks the hotel card content",
+  "summary": "B2C User || Search Results || user checks the hotel card content",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai"
+  ],
+  "expected": "Each card shows image, name, stars, address/distance, rating, reviews count and price",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai — Expected: Each card shows image, name, stars, address/distance, rating, reviews count and price\n"
+ },
+ {
+  "id": "TC-052",
+  "area": "Search Results",
+  "title": "filters by property name",
+  "summary": "B2C User || Search Results || user filters by property name",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user types a hotel name in 'Search by property name'"
+  ],
+  "expected": "Only matching properties are listed",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user types a hotel name in 'Search by property name' — Expected: Only matching properties are listed\n"
+ },
+ {
+  "id": "TC-053",
+  "area": "Search Results",
+  "title": "filters by price range slider",
+  "summary": "B2C User || Search Results || user filters by price range slider",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user drags the minimum and maximum price sliders"
+  ],
+  "expected": "Only hotels within the range are listed; the min/max inputs update",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user drags the minimum and maximum price sliders — Expected: Only hotels within the range are listed; the min/max inputs update\n"
+ },
+ {
+  "id": "TC-054",
+  "area": "Search Results",
+  "title": "types minimum and maximum price",
+  "summary": "B2C User || Search Results || user types minimum and maximum price",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user types values in Minimum price and Maximum price"
+  ],
+  "expected": "Sliders move to the typed values and results are filtered; min cannot exceed max",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user types values in Minimum price and Maximum price — Expected: Sliders move to the typed values and results are filtered; min cannot exceed max\n"
+ },
+ {
+  "id": "TC-055",
+  "area": "Search Results",
+  "title": "switches price shown as Total for stay / Per night",
+  "summary": "B2C User || Search Results || user switches price shown as Total for stay / Per night",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for 3 nights",
+   "user selects Per night then Total for stay"
+  ],
+  "expected": "Prices on cards switch between per-night and total amounts",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for 3 nights\n3. user selects Per night then Total for stay — Expected: Prices on cards switch between per-night and total amounts\n"
+ },
+ {
+  "id": "TC-056",
+  "area": "Search Results",
+  "title": "filters by guest rating",
+  "summary": "B2C User || Search Results || user filters by guest rating",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user checks 'Excellent (9.0–9.4)'"
+  ],
+  "expected": "Only hotels in that rating range are listed; counts beside each option are correct",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user checks 'Excellent (9.0–9.4)' — Expected: Only hotels in that rating range are listed; counts beside each option are correct\n"
+ },
+ {
+  "id": "TC-057",
+  "area": "Search Results",
+  "title": "filters by property type",
+  "summary": "B2C User || Search Results || user filters by property type",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user checks Hotel / Apartment / Resort"
+  ],
+  "expected": "Only the selected property types are listed",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user checks Hotel / Apartment / Resort — Expected: Only the selected property types are listed\n"
+ },
+ {
+  "id": "TC-058",
+  "area": "Search Results",
+  "title": "filters by property chain",
+  "summary": "B2C User || Search Results || user filters by property chain",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user clicks View more under Property chain and checks a chain"
+  ],
+  "expected": "Full chain list expands; only hotels of that chain are listed",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user clicks View more under Property chain and checks a chain — Expected: Full chain list expands; only hotels of that chain are listed\n"
+ },
+ {
+  "id": "TC-059",
+  "area": "Search Results",
+  "title": "filters by meals",
+  "summary": "B2C User || Search Results || user filters by meals",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user checks Breakfast included"
+  ],
+  "expected": "Only hotels offering that meal plan are listed",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user checks Breakfast included — Expected: Only hotels offering that meal plan are listed\n"
+ },
+ {
+  "id": "TC-060",
+  "area": "Search Results",
+  "title": "filters by amenities",
+  "summary": "B2C User || Search Results || user filters by amenities",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user checks Pool and Free parking"
+  ],
+  "expected": "Only hotels with all selected amenities are listed",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user checks Pool and Free parking — Expected: Only hotels with all selected amenities are listed\n"
+ },
+ {
+  "id": "TC-061",
+  "area": "Search Results",
+  "title": "filters by hotel stars",
+  "summary": "B2C User || Search Results || user filters by hotel stars",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user selects 5 under Hotel stars"
+  ],
+  "expected": "Only 5-star hotels are listed",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user selects 5 under Hotel stars — Expected: Only 5-star hotels are listed\n"
+ },
+ {
+  "id": "TC-062",
+  "area": "Search Results",
+  "title": "combines multiple filters and clears them",
+  "summary": "B2C User || Search Results || user combines multiple filters and clears them",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user applies several filters",
+   "user clears the filters"
+  ],
+  "expected": "Results match all filters together; clearing restores the full list",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user applies several filters\n4. user clears the filters — Expected: Results match all filters together; clearing restores the full list\n"
+ },
+ {
+  "id": "TC-063",
+  "area": "Search Results",
+  "title": "checks the no results state",
+  "summary": "B2C User || Search Results || user checks the no results state",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user applies filters that match nothing"
+  ],
+  "expected": "A clear no-results message is shown with a way to reset filters",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user applies filters that match nothing — Expected: A clear no-results message is shown with a way to reset filters\n"
+ },
+ {
+  "id": "TC-064",
+  "area": "Search Results",
+  "title": "changes the sort option",
+  "summary": "B2C User || Search Results || user changes the sort option",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user opens Sort and picks each option"
+  ],
+  "expected": "Results are re-ordered correctly for each option (price, rating, distance, recommended)",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user opens Sort and picks each option — Expected: Results are re-ordered correctly for each option (price, rating, distance, recommended)\n"
+ },
+ {
+  "id": "TC-065",
+  "area": "Search Results",
+  "title": "opens the map view",
+  "summary": "B2C User || Search Results || user opens the map view",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user clicks Map View / View on Map"
+  ],
+  "expected": "Map opens with markers for the listed hotels; clicking a marker shows the hotel",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user clicks Map View / View on Map — Expected: Map opens with markers for the listed hotels; clicking a marker shows the hotel\n"
+ },
+ {
+  "id": "TC-066",
+  "area": "Search Results",
+  "title": "opens a hotel from the results",
+  "summary": "B2C User || Search Results || user opens a hotel from the results",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user clicks a hotel card"
+  ],
+  "expected": "Hotel Details opens with the same dates and guests",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user clicks a hotel card — Expected: Hotel Details opens with the same dates and guests\n"
+ },
+ {
+  "id": "TC-067",
+  "area": "Search Results",
+  "title": "modifies the search from the results page",
+  "summary": "B2C User || Search Results || user modifies the search from the results page",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user changes destination/dates/guests in the results search bar and clicks Search"
+  ],
+  "expected": "Results reload for the new criteria",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user changes destination/dates/guests in the results search bar and clicks Search — Expected: Results reload for the new criteria\n"
+ },
+ {
+  "id": "TC-068",
+  "area": "Search Results",
+  "title": "checks the MQ Prime banner",
+  "summary": "B2C User || Search Results || user checks the MQ Prime banner",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai",
+   "user clicks the MQ Prime membership banner"
+  ],
+  "expected": "Prime page opens with a returnUrl back to the results",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai\n3. user clicks the MQ Prime membership banner — Expected: Prime page opens with a returnUrl back to the results\n"
+ },
+ {
+  "id": "TC-069",
+  "area": "Search Results",
+  "title": "goes back from hotel details",
+  "summary": "B2C User || Search Results || user goes back from hotel details",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user searches for Dubai and applies a filter",
+   "user opens a hotel then clicks browser Back"
+  ],
+  "expected": "User returns to the same results with the same filters and scroll position",
+  "description": "1. Given the user opens the MacQueen website\n2. user searches for Dubai and applies a filter\n3. user opens a hotel then clicks browser Back — Expected: User returns to the same results with the same filters and scroll position\n"
+ },
+ {
+  "id": "TC-070",
+  "area": "Hotel Details",
+  "title": "checks the no rooms available state",
+  "summary": "B2C User || Hotel Details || user checks the no rooms available state",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a hotel for dates with no availability"
+  ],
+  "expected": "'No rooms available for <dates>' is shown with a Change dates button",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a hotel for dates with no availability — Expected: 'No rooms available for <dates>' is shown with a Change dates button\n"
+ },
+ {
+  "id": "TC-071",
+  "area": "Hotel Details",
+  "title": "changes dates from the Choose your room section",
+  "summary": "B2C User || Hotel Details || user changes dates from the Choose your room section",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a hotel",
+   "user clicks Change dates / Edit and selects new dates"
+  ],
+  "expected": "Room list reloads for the new dates and the dates button updates",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a hotel\n3. user clicks Change dates / Edit and selects new dates — Expected: Room list reloads for the new dates and the dates button updates\n"
+ },
+ {
+  "id": "TC-072",
+  "area": "Hotel Details",
+  "title": "changes guests from the Choose your room section",
+  "summary": "B2C User || Hotel Details || user changes guests from the Choose your room section",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a hotel",
+   "user clicks Guests / Edit and changes guests"
+  ],
+  "expected": "Room list reloads for the new occupancy",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a hotel\n3. user clicks Guests / Edit and changes guests — Expected: Room list reloads for the new occupancy\n"
+ },
+ {
+  "id": "TC-073",
+  "area": "Hotel Details",
+  "title": "checks the room rates content",
+  "summary": "B2C User || Hotel Details || user checks the room rates content",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a hotel with availability"
+  ],
+  "expected": "Each room shows name, photos, bed type, meal plan, refundable/non-refundable policy and the total price incl. taxes",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a hotel with availability — Expected: Each room shows name, photos, bed type, meal plan, refundable/non-refundable policy and the total price incl. taxes\n"
+ },
+ {
+  "id": "TC-074",
+  "area": "Hotel Details",
+  "title": "selects a room and continues to checkout",
+  "summary": "B2C User || Hotel Details || user selects a room and continues to checkout",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a hotel with availability",
+   "user selects a room rate"
+  ],
+  "expected": "Guest is asked to log in; logged-in user lands on checkout with the selected room",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a hotel with availability\n3. user selects a room rate — Expected: Guest is asked to log in; logged-in user lands on checkout with the selected room\n"
+ },
+ {
+  "id": "TC-075",
+  "area": "Hotel Details",
+  "title": "filters reviews by traveller type",
+  "summary": "B2C User || Hotel Details || user filters reviews by traveller type",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a hotel",
+   "user clicks Families / Couples / Business ... in Guest reviews"
+  ],
+  "expected": "Only reviews of that traveller type are shown",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a hotel\n3. user clicks Families / Couples / Business ... in Guest reviews — Expected: Only reviews of that traveller type are shown\n"
+ },
+ {
+  "id": "TC-076",
+  "area": "Hotel Details",
+  "title": "checks the guest quotes carousel",
+  "summary": "B2C User || Hotel Details || user checks the guest quotes carousel",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a hotel",
+   "user clicks Next quote / Previous quote in Overview"
+  ],
+  "expected": "Quotes change and the counter (1 / 5) updates; Previous is disabled on the first quote",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a hotel\n3. user clicks Next quote / Previous quote in Overview — Expected: Quotes change and the counter (1 / 5) updates; Previous is disabled on the first quote\n"
+ },
+ {
+  "id": "TC-077",
+  "area": "Hotel Details",
+  "title": "checks the breadcrumb navigation",
+  "summary": "B2C User || Hotel Details || user checks the breadcrumb navigation",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a hotel",
+   "user clicks Country and City in the breadcrumb"
+  ],
+  "expected": "Each link opens the correct destination page",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a hotel\n3. user clicks Country and City in the breadcrumb — Expected: Each link opens the correct destination page\n"
+ },
+ {
+  "id": "TC-078",
+  "area": "Login",
+  "title": "checks the login page UI",
+  "summary": "B2C User || Login || user checks the login page UI",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks Sign in"
+  ],
+  "expected": "Page shows 'Access to your account', Mobile Number / E-mail tabs, phone field with country code, Continue and social buttons",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks Sign in — Expected: Page shows 'Access to your account', Mobile Number / E-mail tabs, phone field with country code, Continue and social buttons\n"
+ },
+ {
+  "id": "TC-079",
+  "area": "Login",
+  "title": "switches between Mobile Number and E-mail",
+  "summary": "B2C User || Login || user switches between Mobile Number and E-mail",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens the login page",
+   "user clicks E-mail then Mobile Number"
+  ],
+  "expected": "Fields switch between email/password and phone number",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens the login page\n3. user clicks E-mail then Mobile Number — Expected: Fields switch between email/password and phone number\n"
+ },
+ {
+  "id": "TC-080",
+  "area": "Login",
+  "title": "logs in with a valid email and password",
+  "summary": "B2C User || Login || user logs in with a valid email and password",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens login and selects E-mail",
+   "user enters the QA test account email and password and clicks Continue"
+  ],
+  "expected": "User is logged in, header shows the user's initials and Sign in disappears",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens login and selects E-mail\n3. user enters the QA test account email and password and clicks Continue — Expected: User is logged in, header shows the user's initials and Sign in disappears\n"
+ },
+ {
+  "id": "TC-081",
+  "area": "Login",
+  "title": "logs in with a wrong password",
+  "summary": "B2C User || Login || user logs in with a wrong password",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens login and selects E-mail",
+   "user enters a valid email and wrong password"
+  ],
+  "expected": "An error message is shown and the user is not logged in",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens login and selects E-mail\n3. user enters a valid email and wrong password — Expected: An error message is shown and the user is not logged in\n"
+ },
+ {
+  "id": "TC-082",
+  "area": "Login",
+  "title": "logs in with an unregistered email",
+  "summary": "B2C User || Login || user logs in with an unregistered email",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens login and selects E-mail",
+   "user enters an email that has no account"
+  ],
+  "expected": "A clear message is shown (no account / sign up option)",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens login and selects E-mail\n3. user enters an email that has no account — Expected: A clear message is shown (no account / sign up option)\n"
+ },
+ {
+  "id": "TC-083",
+  "area": "Login",
+  "title": "enters an invalid email format",
+  "summary": "B2C User || Login || user enters an invalid email format",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens login and selects E-mail",
+   "user enters 'abc@' and clicks Continue"
+  ],
+  "expected": "Invalid email validation message is shown",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens login and selects E-mail\n3. user enters 'abc@' and clicks Continue — Expected: Invalid email validation message is shown\n"
+ },
+ {
+  "id": "TC-084",
+  "area": "Login",
+  "title": "submits empty fields",
+  "summary": "B2C User || Login || user submits empty fields",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens login",
+   "user clicks Continue without entering data"
+  ],
+  "expected": "Required-field validation is shown; no request is sent",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens login\n3. user clicks Continue without entering data — Expected: Required-field validation is shown; no request is sent\n"
+ },
+ {
+  "id": "TC-085",
+  "area": "Login",
+  "title": "logs in with a mobile number and OTP",
+  "summary": "B2C User || Login || user logs in with a mobile number and OTP",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens login",
+   "user enters a valid mobile number and clicks Continue",
+   "user enters the received OTP"
+  ],
+  "expected": "User is logged in",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens login\n3. user enters a valid mobile number and clicks Continue\n4. user enters the received OTP — Expected: User is logged in\n"
+ },
+ {
+  "id": "TC-086",
+  "area": "Login",
+  "title": "enters an invalid mobile number",
+  "summary": "B2C User || Login || user enters an invalid mobile number",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens login",
+   "user enters a too-short / letters mobile number"
+  ],
+  "expected": "Validation message is shown and Continue does not send an OTP",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens login\n3. user enters a too-short / letters mobile number — Expected: Validation message is shown and Continue does not send an OTP\n"
+ },
+ {
+  "id": "TC-087",
+  "area": "Login",
+  "title": "enters a wrong OTP",
+  "summary": "B2C User || Login || user enters a wrong OTP",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user requests an OTP",
+   "user enters a wrong code"
+  ],
+  "expected": "Error is shown and the user is not logged in",
+  "description": "1. Given the user opens the MacQueen website\n2. user requests an OTP\n3. user enters a wrong code — Expected: Error is shown and the user is not logged in\n"
+ },
+ {
+  "id": "TC-088",
+  "area": "Login",
+  "title": "changes the country code",
+  "summary": "B2C User || Login || user changes the country code",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens login",
+   "user clicks the country code (+966) and picks another country"
+  ],
+  "expected": "Selected flag and code update and validation follows that country's format",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens login\n3. user clicks the country code (+966) and picks another country — Expected: Selected flag and code update and validation follows that country's format\n"
+ },
+ {
+  "id": "TC-089",
+  "area": "Login",
+  "title": "checks the social login buttons",
+  "summary": "B2C User || Login || user checks the social login buttons",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens login"
+  ],
+  "expected": "Connect with Facebook and Gmail are shown (Apple on Apple devices); each opens the provider's sign-in (Gmail button icon currently uses the 'fb' image)",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens login — Expected: Connect with Facebook and Gmail are shown (Apple on Apple devices); each opens the provider's sign-in (Gmail button icon currently uses the 'fb' image)\n"
+ },
+ {
+  "id": "TC-090",
+  "area": "Login",
+  "title": "is redirected back after login",
+  "summary": "B2C User || Login || user is redirected back after login",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a page that needs login (e.g. My booking or Loyalty 'Sign in to earn')",
+   "user logs in"
+  ],
+  "expected": "User returns to the original page (redirect parameter honoured)",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a page that needs login (e.g. My booking or Loyalty 'Sign in to earn')\n3. user logs in — Expected: User returns to the original page (redirect parameter honoured)\n"
+ },
+ {
+  "id": "TC-091",
+  "area": "Login",
+  "title": "logs out",
+  "summary": "B2C User || Login || user logs out",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user opens the profile menu and clicks Logout"
+  ],
+  "expected": "User is logged out, Sign in is shown again and My booking requires login",
+  "description": "1. Given the user is logged in with a QA test account\n2. user opens the profile menu and clicks Logout — Expected: User is logged out, Sign in is shown again and My booking requires login\n"
+ },
+ {
+  "id": "TC-092",
+  "area": "Checkout",
+  "title": "checks the booking summary",
+  "summary": "B2C User || Checkout || user checks the booking summary",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user selects a room on a hotel"
+  ],
+  "expected": "Checkout shows hotel, room, dates, nights, guests and a price breakdown (taxes and fees) matching the selected rate",
+  "description": "1. Given the user is logged in with a QA test account\n2. user selects a room on a hotel — Expected: Checkout shows hotel, room, dates, nights, guests and a price breakdown (taxes and fees) matching the selected rate\n"
+ },
+ {
+  "id": "TC-093",
+  "area": "Checkout",
+  "title": "fills the guest details and continues",
+  "summary": "B2C User || Checkout || user fills the guest details and continues",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user selects a room",
+   "user fills the guest details and clicks Continue"
+  ],
+  "expected": "User proceeds to payment",
+  "description": "1. Given the user is logged in with a QA test account\n2. user selects a room\n3. user fills the guest details and clicks Continue — Expected: User proceeds to payment\n"
+ },
+ {
+  "id": "TC-094",
+  "area": "Checkout",
+  "title": "applies a valid coupon code",
+  "summary": "B2C User || Checkout || user applies a valid coupon code",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user reaches checkout",
+   "user enters a valid coupon (e.g. NATDAY20 when active) and applies it"
+  ],
+  "expected": "Discount appears in the price breakdown and the total is reduced",
+  "description": "1. Given the user is logged in with a QA test account\n2. user reaches checkout\n3. user enters a valid coupon (e.g. NATDAY20 when active) and applies it — Expected: Discount appears in the price breakdown and the total is reduced\n"
+ },
+ {
+  "id": "TC-095",
+  "area": "Checkout",
+  "title": "applies an invalid or expired coupon code",
+  "summary": "B2C User || Checkout || user applies an invalid or expired coupon code",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user reaches checkout",
+   "user enters an invalid coupon"
+  ],
+  "expected": "An error is shown and the total is unchanged",
+  "description": "1. Given the user is logged in with a QA test account\n2. user reaches checkout\n3. user enters an invalid coupon — Expected: An error is shown and the total is unchanged\n"
+ },
+ {
+  "id": "TC-096",
+  "area": "Checkout",
+  "title": "removes an applied coupon",
+  "summary": "B2C User || Checkout || user removes an applied coupon",
+  "priority": "Medium",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user applies a valid coupon",
+   "user removes it"
+  ],
+  "expected": "Discount is removed and the total returns to the original amount",
+  "description": "1. Given the user is logged in with a QA test account\n2. user applies a valid coupon\n3. user removes it — Expected: Discount is removed and the total returns to the original amount\n"
+ },
+ {
+  "id": "TC-097",
+  "area": "Checkout",
+  "title": "checks the price stays the same from listing to checkout",
+  "summary": "B2C User || Checkout || user checks the price stays the same from listing to checkout",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user notes the price on results, hotel details and checkout"
+  ],
+  "expected": "Same total (same currency, nights and guests) on all pages",
+  "description": "1. Given the user is logged in with a QA test account\n2. user notes the price on results, hotel details and checkout — Expected: Same total (same currency, nights and guests) on all pages\n"
+ },
+ {
+  "id": "TC-098",
+  "area": "Payment",
+  "title": "checks the available payment methods",
+  "summary": "B2C User || Payment || user checks the available payment methods",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user reaches the payment step"
+  ],
+  "expected": "Card (Visa, Mastercard, mada, Amex), Apple Pay (supported devices) and Tamara are shown as configured",
+  "description": "1. Given the user is logged in with a QA test account\n2. user reaches the payment step — Expected: Card (Visa, Mastercard, mada, Amex), Apple Pay (supported devices) and Tamara are shown as configured\n"
+ },
+ {
+  "id": "TC-099",
+  "area": "Payment",
+  "title": "pays successfully with a test card",
+  "summary": "B2C User || Payment || user pays successfully with a test card",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user reaches payment",
+   "user enters the QA test card (number, expiry, CVV) and pays"
+  ],
+  "expected": "Payment succeeds and the booking confirmation page is shown",
+  "description": "1. Given the user is logged in with a QA test account\n2. user reaches payment\n3. user enters the QA test card (number, expiry, CVV) and pays — Expected: Payment succeeds and the booking confirmation page is shown\n"
+ },
+ {
+  "id": "TC-100",
+  "area": "Payment",
+  "title": "pays with a declined card",
+  "summary": "B2C User || Payment || user pays with a declined card",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user reaches payment",
+   "user enters a decline test card and pays"
+  ],
+  "expected": "A clear payment-failed message is shown, no booking is created and the user can retry",
+  "description": "1. Given the user is logged in with a QA test account\n2. user reaches payment\n3. user enters a decline test card and pays — Expected: A clear payment-failed message is shown, no booking is created and the user can retry\n"
+ },
+ {
+  "id": "TC-101",
+  "area": "Payment",
+  "title": "enters an invalid card number",
+  "summary": "B2C User || Payment || user enters an invalid card number",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user reaches payment",
+   "user enters an invalid card number"
+  ],
+  "expected": "Invalid card number validation is shown",
+  "description": "1. Given the user is logged in with a QA test account\n2. user reaches payment\n3. user enters an invalid card number — Expected: Invalid card number validation is shown\n"
+ },
+ {
+  "id": "TC-102",
+  "area": "Payment",
+  "title": "enters an expired card date",
+  "summary": "B2C User || Payment || user enters an expired card date",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user reaches payment",
+   "user enters a past expiry date"
+  ],
+  "expected": "Expired date validation is shown",
+  "description": "1. Given the user is logged in with a QA test account\n2. user reaches payment\n3. user enters a past expiry date — Expected: Expired date validation is shown\n"
+ },
+ {
+  "id": "TC-103",
+  "area": "Payment",
+  "title": "enters an invalid CVV",
+  "summary": "B2C User || Payment || user enters an invalid CVV",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user reaches payment",
+   "user enters a 1–2 digit CVV"
+  ],
+  "expected": "Invalid CVV validation is shown",
+  "description": "1. Given the user is logged in with a QA test account\n2. user reaches payment\n3. user enters a 1–2 digit CVV — Expected: Invalid CVV validation is shown\n"
+ },
+ {
+  "id": "TC-104",
+  "area": "Payment",
+  "title": "completes 3-D Secure verification",
+  "summary": "B2C User || Payment || user completes 3-D Secure verification",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user pays with a 3-D Secure test card",
+   "user completes the 3DS challenge"
+  ],
+  "expected": "Payment succeeds after verification and the booking is confirmed",
+  "description": "1. Given the user is logged in with a QA test account\n2. user pays with a 3-D Secure test card\n3. user completes the 3DS challenge — Expected: Payment succeeds after verification and the booking is confirmed\n"
+ },
+ {
+  "id": "TC-105",
+  "area": "Payment",
+  "title": "cancels 3-D Secure verification",
+  "summary": "B2C User || Payment || user cancels 3-D Secure verification",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user pays with a 3-D Secure test card",
+   "user cancels/fails the 3DS challenge"
+  ],
+  "expected": "Payment fails gracefully and no booking is created",
+  "description": "1. Given the user is logged in with a QA test account\n2. user pays with a 3-D Secure test card\n3. user cancels/fails the 3DS challenge — Expected: Payment fails gracefully and no booking is created\n"
+ },
+ {
+  "id": "TC-106",
+  "area": "Payment",
+  "title": "double-clicks the Pay button",
+  "summary": "B2C User || Payment || user double-clicks the Pay button",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user reaches payment with valid card data",
+   "user clicks Pay twice quickly"
+  ],
+  "expected": "Only one charge and one booking are created",
+  "description": "1. Given the user is logged in with a QA test account\n2. user reaches payment with valid card data\n3. user clicks Pay twice quickly — Expected: Only one charge and one booking are created\n"
+ },
+ {
+  "id": "TC-107",
+  "area": "Payment",
+  "title": "refreshes the page during payment",
+  "summary": "B2C User || Payment || user refreshes the page during payment",
+  "priority": "Medium",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user submits payment",
+   "user refreshes the page while processing"
+  ],
+  "expected": "No duplicate charge; user sees the final status of the booking",
+  "description": "1. Given the user is logged in with a QA test account\n2. user submits payment\n3. user refreshes the page while processing — Expected: No duplicate charge; user sees the final status of the booking\n"
+ },
+ {
+  "id": "TC-108",
+  "area": "Booking Confirmation",
+  "title": "checks the confirmation page",
+  "summary": "B2C User || Booking Confirmation || user checks the confirmation page",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user completes a booking"
+  ],
+  "expected": "Confirmation shows booking number, hotel, dates, room, guests and amount paid",
+  "description": "1. Given the user is logged in with a QA test account\n2. user completes a booking — Expected: Confirmation shows booking number, hotel, dates, room, guests and amount paid\n"
+ },
+ {
+  "id": "TC-109",
+  "area": "Booking Confirmation",
+  "title": "receives the confirmation email",
+  "summary": "B2C User || Booking Confirmation || user receives the confirmation email",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user completes a booking",
+   "user checks the account mailbox"
+  ],
+  "expected": "Confirmation email arrives with the correct booking details",
+  "description": "1. Given the user is logged in with a QA test account\n2. user completes a booking\n3. user checks the account mailbox — Expected: Confirmation email arrives with the correct booking details\n"
+ },
+ {
+  "id": "TC-110",
+  "area": "My Booking",
+  "title": "views the list of bookings",
+  "summary": "B2C User || My Booking || user views the list of bookings",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user clicks My booking"
+  ],
+  "expected": "User's bookings are listed with hotel, dates and status",
+  "description": "1. Given the user is logged in with a QA test account\n2. user clicks My booking — Expected: User's bookings are listed with hotel, dates and status\n"
+ },
+ {
+  "id": "TC-111",
+  "area": "My Booking",
+  "title": "opens a booking's details",
+  "summary": "B2C User || My Booking || user opens a booking's details",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user opens My booking and clicks a booking"
+  ],
+  "expected": "Booking details show all data from the confirmation",
+  "description": "1. Given the user is logged in with a QA test account\n2. user opens My booking and clicks a booking — Expected: Booking details show all data from the confirmation\n"
+ },
+ {
+  "id": "TC-112",
+  "area": "My Booking",
+  "title": "cancels a refundable booking",
+  "summary": "B2C User || My Booking || user cancels a refundable booking",
+  "priority": "Highest",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user opens a refundable booking",
+   "user clicks Cancel and confirms"
+  ],
+  "expected": "Booking status becomes Cancelled, refund info is shown and a cancellation email is sent",
+  "description": "1. Given the user is logged in with a QA test account\n2. user opens a refundable booking\n3. user clicks Cancel and confirms — Expected: Booking status becomes Cancelled, refund info is shown and a cancellation email is sent\n"
+ },
+ {
+  "id": "TC-113",
+  "area": "My Booking",
+  "title": "checks a non-refundable booking cannot be cancelled for free",
+  "summary": "B2C User || My Booking || user checks a non-refundable booking cannot be cancelled for free",
+  "priority": "High",
+  "steps": [
+   "Given the user is logged in with a QA test account",
+   "user opens a non-refundable booking"
+  ],
+  "expected": "Cancel is hidden or a no-refund warning is shown",
+  "description": "1. Given the user is logged in with a QA test account\n2. user opens a non-refundable booking — Expected: Cancel is hidden or a no-refund warning is shown\n"
+ },
+ {
+  "id": "TC-114",
+  "area": "My Booking",
+  "title": "checks the empty state",
+  "summary": "B2C User || My Booking || user checks the empty state",
+  "priority": "Medium",
+  "steps": [
+   "Given the user is logged in with a QA test account (account with no bookings)",
+   "user clicks My booking"
+  ],
+  "expected": "A friendly empty state with a call to search hotels is shown",
+  "description": "1. Given the user is logged in with a QA test account (account with no bookings)\n2. user clicks My booking — Expected: A friendly empty state with a call to search hotels is shown\n"
+ },
+ {
+  "id": "TC-115",
+  "area": "Offers",
+  "title": "filters offers by category",
+  "summary": "B2C User || Offers || user filters offers by category",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Offers",
+   "user clicks All offers / Promo codes / Members / App only"
+  ],
+  "expected": "Only offers of the selected category are shown",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Offers\n3. user clicks All offers / Promo codes / Members / App only — Expected: Only offers of the selected category are shown\n"
+ },
+ {
+  "id": "TC-116",
+  "area": "Offers",
+  "title": "checks the offer card dates match the offer details",
+  "summary": "B2C User || Offers || user checks the offer card dates match the offer details",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user compares the dates on an offer card with its details page"
+  ],
+  "expected": "Booking/stay dates and countdown are the same on both (currently National Day card says 'Book by 30 Sep' but details say 1 Dec 2026 – 31 Jan 2027)",
+  "description": "1. Given the user opens the MacQueen website\n2. user compares the dates on an offer card with its details page — Expected: Booking/stay dates and countdown are the same on both (currently National Day card says 'Book by 30 Sep' but details say 1 Dec 2026 – 31 Jan 2027)\n"
+ },
+ {
+  "id": "TC-117",
+  "area": "Offer Details",
+  "title": "searches hotels from 'Find hotels for this offer'",
+  "summary": "B2C User || Offer Details || user searches hotels from 'Find hotels for this offer'",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens an offer",
+   "user enters a destination, dates and guests in 'Find hotels for this offer' and clicks Search"
+  ],
+  "expected": "Results open for that search with the offer applicable",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens an offer\n3. user enters a destination, dates and guests in 'Find hotels for this offer' and clicks Search — Expected: Results open for that search with the offer applicable\n"
+ },
+ {
+  "id": "TC-118",
+  "area": "Loyalty",
+  "title": "checks the loyalty page content",
+  "summary": "B2C User || Loyalty || user checks the loyalty page content",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Loyalty"
+  ],
+  "expected": "Tiers Blue 1%, Silver 3%, Gold 4%, Elite 5% with their booking thresholds and MQs per SAR are displayed",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Loyalty — Expected: Tiers Blue 1%, Silver 3%, Gold 4%, Elite 5% with their booking thresholds and MQs per SAR are displayed\n"
+ },
+ {
+  "id": "TC-119",
+  "area": "Loyalty",
+  "title": "clicks Sign in to earn as a guest",
+  "summary": "B2C User || Loyalty || user clicks Sign in to earn as a guest",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website without logging in",
+   "user opens Loyalty and clicks Sign in to earn"
+  ],
+  "expected": "Login opens with redirect back to /loyalty",
+  "description": "1. Given the user opens the MacQueen website without logging in\n2. user opens Loyalty and clicks Sign in to earn — Expected: Login opens with redirect back to /loyalty\n"
+ },
+ {
+  "id": "TC-120",
+  "area": "Loyalty",
+  "title": "clicks Find a hotel and earn",
+  "summary": "B2C User || Loyalty || user clicks Find a hotel and earn",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Loyalty and clicks Find a hotel and earn"
+  ],
+  "expected": "User lands on the home page search",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Loyalty and clicks Find a hotel and earn — Expected: User lands on the home page search\n"
+ },
+ {
+  "id": "TC-121",
+  "area": "Prime",
+  "title": "checks the Prime landing page",
+  "summary": "B2C User || Prime || user checks the Prime landing page",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens /en/prime"
+  ],
+  "expected": "Benefits, pricing card, FAQs and contact section are displayed",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens /en/prime — Expected: Benefits, pricing card, FAQs and contact section are displayed\n"
+ },
+ {
+  "id": "TC-122",
+  "area": "Prime",
+  "title": "switches the billing period",
+  "summary": "B2C User || Prime || user switches the billing period",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens /en/prime",
+   "user switches between Yearly and Monthly"
+  ],
+  "expected": "Price and plan details update for the selected period",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens /en/prime\n3. user switches between Yearly and Monthly — Expected: Price and plan details update for the selected period\n"
+ },
+ {
+  "id": "TC-123",
+  "area": "Prime",
+  "title": "checks the Prime contact details",
+  "summary": "B2C User || Prime || user checks the Prime contact details",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens /en/prime and scrolls to the contact section"
+  ],
+  "expected": "Real phone, email and WhatsApp are shown (currently placeholders 000000000, support@macqueen.com, +966 00 000 0000)",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens /en/prime and scrolls to the contact section — Expected: Real phone, email and WhatsApp are shown (currently placeholders 000000000, support@macqueen.com, +966 00 000 0000)\n"
+ },
+ {
+  "id": "TC-124",
+  "area": "City Landing",
+  "title": "checks the city landing page",
+  "summary": "B2C User || City Landing || user checks the city landing page",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Destinations and clicks a city (e.g. Dubai)"
+  ],
+  "expected": "'Explore hotels in Dubai' with country, date/guest pickers, filters, results count and hotel cards",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Destinations and clicks a city (e.g. Dubai) — Expected: 'Explore hotels in Dubai' with country, date/guest pickers, filters, results count and hotel cards\n"
+ },
+ {
+  "id": "TC-125",
+  "area": "City Landing",
+  "title": "applies filters on the city landing page",
+  "summary": "B2C User || City Landing || user applies filters on the city landing page",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens a city landing page",
+   "user checks Property type, Meals, Amenities or Hotel stars"
+  ],
+  "expected": "Hotel list and count update accordingly",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens a city landing page\n3. user checks Property type, Meals, Amenities or Hotel stars — Expected: Hotel list and count update accordingly\n"
+ },
+ {
+  "id": "TC-126",
+  "area": "Contact Us",
+  "title": "submits the form empty",
+  "summary": "B2C User || Contact Us || user submits the form empty",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Contact us and clicks Submit Your Request"
+  ],
+  "expected": "Name, Email, Phone Number, Inquiry Type, Topic and Message 'is required' errors are shown",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Contact us and clicks Submit Your Request — Expected: Name, Email, Phone Number, Inquiry Type, Topic and Message 'is required' errors are shown\n"
+ },
+ {
+  "id": "TC-127",
+  "area": "Contact Us",
+  "title": "enters an invalid email",
+  "summary": "B2C User || Contact Us || user enters an invalid email",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Contact us",
+   "user enters 'bad-email' and submits"
+  ],
+  "expected": "'Invalid Email format.' is shown",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Contact us\n3. user enters 'bad-email' and submits — Expected: 'Invalid Email format.' is shown\n"
+ },
+ {
+  "id": "TC-128",
+  "area": "Contact Us",
+  "title": "checks Topic depends on Inquiry Type",
+  "summary": "B2C User || Contact Us || user checks Topic depends on Inquiry Type",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Contact us",
+   "user selects an Inquiry Type"
+  ],
+  "expected": "Topic is disabled before and lists the topics of the selected inquiry type after",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Contact us\n3. user selects an Inquiry Type — Expected: Topic is disabled before and lists the topics of the selected inquiry type after\n"
+ },
+ {
+  "id": "TC-129",
+  "area": "Contact Us",
+  "title": "attaches files",
+  "summary": "B2C User || Contact Us || user attaches files",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Contact us",
+   "user drags a file or clicks 'click to browse'"
+  ],
+  "expected": "File is attached and listed; total limit 5GB is respected",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Contact us\n3. user drags a file or clicks 'click to browse' — Expected: File is attached and listed; total limit 5GB is respected\n"
+ },
+ {
+  "id": "TC-130",
+  "area": "Contact Us",
+  "title": "submits a valid request",
+  "summary": "B2C User || Contact Us || user submits a valid request",
+  "priority": "Highest",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Contact us",
+   "user fills all fields with valid data and submits"
+  ],
+  "expected": "Success message is shown and the request reaches support",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Contact us\n3. user fills all fields with valid data and submits — Expected: Success message is shown and the request reaches support\n"
+ },
+ {
+  "id": "TC-131",
+  "area": "Contact Us",
+  "title": "checks the contact channels",
+  "summary": "B2C User || Contact Us || user checks the contact channels",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Contact us"
+  ],
+  "expected": "WhatsApp opens wa.me/966504650365; email links open mailto with the right addresses",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Contact us — Expected: WhatsApp opens wa.me/966504650365; email links open mailto with the right addresses\n"
+ },
+ {
+  "id": "TC-132",
+  "area": "Careers",
+  "title": "submits the application form empty",
+  "summary": "B2C User || Careers || user submits the application form empty",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Careers and clicks Submit Application"
+  ],
+  "expected": "Required errors for Name, Email, Phone and CV are shown (Message is optional)",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Careers and clicks Submit Application — Expected: Required errors for Name, Email, Phone and CV are shown (Message is optional)\n"
+ },
+ {
+  "id": "TC-133",
+  "area": "Careers",
+  "title": "attaches a CV",
+  "summary": "B2C User || Careers || user attaches a CV",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Careers",
+   "user attaches a PDF/DOC/DOCX CV under 10 MB"
+  ],
+  "expected": "CV is attached; up to 2 files are allowed",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Careers\n3. user attaches a PDF/DOC/DOCX CV under 10 MB — Expected: CV is attached; up to 2 files are allowed\n"
+ },
+ {
+  "id": "TC-134",
+  "area": "Careers",
+  "title": "attaches an invalid CV",
+  "summary": "B2C User || Careers || user attaches an invalid CV",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Careers",
+   "user attaches an image or a file over 10 MB"
+  ],
+  "expected": "File is rejected with a clear message",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Careers\n3. user attaches an image or a file over 10 MB — Expected: File is rejected with a clear message\n"
+ },
+ {
+  "id": "TC-135",
+  "area": "Careers",
+  "title": "submits a valid application",
+  "summary": "B2C User || Careers || user submits a valid application",
+  "priority": "High",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens Careers",
+   "user fills all fields, attaches a CV and submits"
+  ],
+  "expected": "Success message is shown",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens Careers\n3. user fills all fields, attaches a CV and submits — Expected: Success message is shown\n"
+ },
+ {
+  "id": "TC-136",
+  "area": "Footer",
+  "title": "checks the contact info",
+  "summary": "B2C User || Footer || user checks the contact info",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user scrolls to the footer"
+  ],
+  "expected": "Call, Email, WhatsApp and Visit us links have correct tel:, mailto:, wa.me and maps targets",
+  "description": "1. Given the user opens the MacQueen website\n2. user scrolls to the footer — Expected: Call, Email, WhatsApp and Visit us links have correct tel:, mailto:, wa.me and maps targets\n"
+ },
+ {
+  "id": "TC-137",
+  "area": "Footer",
+  "title": "checks the social media links",
+  "summary": "B2C User || Footer || user checks the social media links",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks each social icon"
+  ],
+  "expected": "Each opens MacQueen's real profile (currently X/Twitter points to https://x.com/ only)",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks each social icon — Expected: Each opens MacQueen's real profile (currently X/Twitter points to https://x.com/ only)\n"
+ },
+ {
+  "id": "TC-138",
+  "area": "Footer",
+  "title": "checks the Explore, Help, Company and Legal links",
+  "summary": "B2C User || Footer || user checks the Explore, Help, Company and Legal links",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user clicks each footer link"
+  ],
+  "expected": "Destinations, Offers, Black, Blog, Help centre & FAQ, Contact us, About, Careers, Terms and Privacy open the right pages (Destinations/Offers/Black/Blog/Help are currently plain text)",
+  "description": "1. Given the user opens the MacQueen website\n2. user clicks each footer link — Expected: Destinations, Offers, Black, Blog, Help centre & FAQ, Contact us, About, Careers, Terms and Privacy open the right pages (Destinations/Offers/Black/Blog/Help are currently plain text)\n"
+ },
+ {
+  "id": "TC-139",
+  "area": "Footer",
+  "title": "checks the copyright year",
+  "summary": "B2C User || Footer || user checks the copyright year",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user checks the footer on home and on the login page"
+  ],
+  "expected": "Copyright shows the current year on all pages (login page shows 2025)",
+  "description": "1. Given the user opens the MacQueen website\n2. user checks the footer on home and on the login page — Expected: Copyright shows the current year on all pages (login page shows 2025)\n"
+ },
+ {
+  "id": "TC-140",
+  "area": "Static Pages",
+  "title": "checks About, Terms and Privacy pages",
+  "summary": "B2C User || Static Pages || user checks About, Terms and Privacy pages",
+  "priority": "Low",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens About, Terms & Conditions and Privacy Policy"
+  ],
+  "expected": "Each page loads with its title and content in EN and AR",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens About, Terms & Conditions and Privacy Policy — Expected: Each page loads with its title and content in EN and AR\n"
+ },
+ {
+  "id": "TC-141",
+  "area": "Errors",
+  "title": "opens a non-existing URL",
+  "summary": "B2C User || Errors || user opens a non-existing URL",
+  "priority": "Medium",
+  "steps": [
+   "Given the user opens the MacQueen website",
+   "user opens /en/this-page-does-not-exist"
+  ],
+  "expected": "A 404 page with a link home is shown and HTTP status is 404 (currently redirects home with 200)",
+  "description": "1. Given the user opens the MacQueen website\n2. user opens /en/this-page-does-not-exist — Expected: A 404 page with a link home is shown and HTTP status is 404 (currently redirects home with 200)\n"
+ }
+]
