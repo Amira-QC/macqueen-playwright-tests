@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class SearchResultsPage extends BasePage {
@@ -23,6 +23,11 @@ export class SearchResultsPage extends BasePage {
     this.loading = page.getByRole('status', { name: 'Loading hotels' });
     this.resultsHeading = page.getByRole('main').getByRole('heading', { level: 2 }).filter({ hasText: /hotels? in/i });
     this.sortButton = page.getByRole('button', { name: /^Sort by/ });
+  }
+
+  /** The page first paints a grey skeleton; the search bar can take a while to replace it on a slow server. */
+  async waitForPageShell() {
+    await expect(this.searchBar, 'results page should replace its loading skeleton').toBeVisible({ timeout: 45_000 });
   }
 
   /** Direct URL for a city search (same shape the site itself builds). */

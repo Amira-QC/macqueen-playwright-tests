@@ -15,8 +15,12 @@ export const test = base.extend<Pages>({
   // Pre-mark the marketing popups as seen so they never cover the UI under test.
   context: async ({ context }, use) => {
     await context.addInitScript(() => {
-      localStorage.setItem('push_primer_dismissed', 'true');
-      localStorage.setItem('referral_entry_modal_seen', 'true');
+      // init scripts also run in sandboxed iframes, where localStorage throws
+      if (window !== window.top) return;
+      try {
+        localStorage.setItem('push_primer_dismissed', 'true');
+        localStorage.setItem('referral_entry_modal_seen', 'true');
+      } catch { /* storage unavailable: BasePage's popup handlers still cover it */ }
     });
     await use(context);
   },

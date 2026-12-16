@@ -32,8 +32,7 @@ test.describe('Home page', () => {
   });
 
   test('"All offers" link goes to offers page', async ({ page, homePage }) => {
-    await homePage.latestOffers.getByRole('link', { name: 'All offers' }).click();
-    await expect(page).toHaveURL(/\/en\/offers$/);
+    await homePage.clickAndWaitForURL(homePage.latestOffers.getByRole('link', { name: 'All offers' }), /\/en\/offers$/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Current offers');
   });
 

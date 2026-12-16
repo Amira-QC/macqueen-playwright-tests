@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 
 /** Shared header/footer + auto-dismissal of the marketing popups that appear at random times. */
 export class BasePage {
@@ -52,6 +52,19 @@ export class BasePage {
   async open(path: string) {
     await this.registerPopupHandlers();
     await this.page.goto(path);
+  }
+
+  /**
+   * Next.js paints the page before its buttons are hydrated, so an early click can be lost.
+   * Click, check the URL changed, and click again if it didn't.
+   */
+  async clickAndWaitForURL(target: Locator, url: RegExp) {
+    await expect(async () => {
+      // short click timeout: if the click already started navigation the old element detaches,
+      // and we only need to check the URL
+      if (!url.test(this.page.url())) await target.click({ timeout: 5_000 }).catch(() => {});
+      await expect(this.page).toHaveURL(url, { timeout: 5_000 });
+    }, `clicking should navigate to ${url}`).toPass({ timeout: 45_000 });
   }
 
   async switchCurrency(code: string) {

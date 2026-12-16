@@ -36,8 +36,8 @@ test.describe('Hotel search', () => {
   test('searching Dubai opens the results page @smoke', async ({ page, homePage, resultsPage }) => {
     await homePage.goto();
     await homePage.chooseDestination('Dubai', 'Dubai Dubai,United Arab Emirates');
-    await homePage.searchButton.click();
-    await expect(page).toHaveURL(/\/en\/hotels\/united-arab-emirates-hotels\/dubai-hotels\?data=/);
+    await homePage.clickAndWaitForURL(homePage.searchButton, /\/en\/hotels\/united-arab-emirates-hotels\/dubai-hotels\?data=/);
+    await resultsPage.waitForPageShell();
     await expect(resultsPage.whereInput).toHaveValue('Dubai');
     await expect(resultsPage.filters).toBeVisible();
   });
@@ -52,6 +52,7 @@ test.describe('Hotel search', () => {
 
   test('price display toggles between total and per night', async ({ resultsPage }) => {
     await resultsPage.open(SearchResultsPage.cityUrl({ checkin: isoDate(30), checkout: isoDate(32) }));
+    await resultsPage.waitForPageShell();
     await expect(resultsPage.priceTotalRadio).toBeChecked();
     await resultsPage.pricePerNightRadio.click();
     await expect(resultsPage.pricePerNightRadio).toBeChecked();

@@ -25,18 +25,14 @@ test.describe('Navigation & static pages', () => {
   test('header links work', async ({ page }) => {
     const home = new HomePage(page);
     await home.goto();
-    await home.offersLink.click();
-    await expect(page).toHaveURL(/\/en\/offers$/);
-    await home.loyaltyLink.click();
-    await expect(page).toHaveURL(/\/en\/loyalty$/);
-    await home.logo.click();
-    await expect(page).toHaveURL(/\/en\/?$/);
+    await home.clickAndWaitForURL(home.offersLink, /\/en\/offers$/);
+    await home.clickAndWaitForURL(home.loyaltyLink, /\/en\/loyalty$/);
+    await home.clickAndWaitForURL(home.logo, /\/en\/?$/);
   });
 
   test('Sign in goes to login page', async ({ page, homePage }) => {
     await homePage.goto();
-    await homePage.signInButton.click();
-    await expect(page).toHaveURL(/\/en\/login/);
+    await homePage.clickAndWaitForURL(homePage.signInButton, /\/en\/login/);
   });
 
   test('footer has contact info and legal links', async ({ homePage }) => {
