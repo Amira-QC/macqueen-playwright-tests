@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { FullResult, Reporter, TestCase, TestResult } from '@playwright/test/reporter';
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { writeReportPdf } = require('../scripts/report-pdf.js') as { writeReportPdf: (root?: string) => Promise<string> };
 
 /**
  * Writes reports/regression-report.html and .csv: one row per test case (TC-001..TC-141),
@@ -58,7 +60,7 @@ export default class TestCaseReporter implements Reporter {
     this.rows.set(key, { ...c, status, note, duration: result.duration, project, retries: result.retry });
   }
 
-  onEnd(result: FullResult) {
+  async onEnd(result: FullResult) {
     // nothing executed (e.g. `--list`): keep the previous report instead of overwriting it
     if (this.rows.size === 0) return;
     const rows: Row[] = this.cases.map(c => this.rows.get(c.id) ?? { ...c, status: 'Not run', note: 'No automated test', duration: 0, project: '', retries: 0 });
@@ -101,7 +103,8 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0d7
 th,td{padding:8px 10px;border-bottom:1px solid #eaeef2;text-align:left;vertical-align:top}th{background:#f6f8fa;font-weight:600;position:sticky;top:0}
 td.n{text-align:center}.id{font-family:ui-monospace,monospace;white-space:nowrap}.exp{color:#57606a;font-size:12px;margin-top:4px}
 .note{color:#57606a;font-size:13px;max-width:360px}.pill{display:inline-block;padding:2px 8px;border-radius:12px;color:#fff;background:var(--c);font-size:12px;white-space:nowrap}
-.legend{color:#57606a;font-size:13px;line-height:1.7}input{padding:8px 10px;border:1px solid #d0d7de;border-radius:6px;width:280px;font:inherit;margin-bottom:12px}
+.legend{color:#57606a;font-size:13px;line-height:1.7}
+@media print{body{padding:0;max-width:none}input{display:none}th{position:static}tr{break-inside:avoid}.tile{cursor:default}h2{break-after:avoid}}input{padding:8px 10px;border:1px solid #d0d7de;border-radius:6px;width:280px;font:inherit;margin-bottom:12px}
 </style></head><body>
 <h1>MacQueen Website — Regression Report</h1>
 <p class="sub">v5.macqueen.co · ${this.started.toLocaleString('en-GB')} · ${total} test cases · run status: ${result.status}</p>
@@ -122,6 +125,7 @@ document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{on=on===b.dataset.s
 document.getElementById('q').oninput=f;function f(){const q=document.getElementById('q').value.toLowerCase();rows.forEach(r=>r.hidden=(on&&r.dataset.s!==on)||(q&&!r.innerText.toLowerCase().includes(q)))}
 </script></body></html>`;
     fs.writeFileSync(path.join(outDir, 'regression-report.html'), html);
-    console.log(`\nTest-case report: reports/regression-report.html  (${ORDER.map(s => `${s}: ${count(s)}`).join(', ')})`);
+    try { await writeReportPdf(ROOT); } catch (e) { console.warn('PDF export failed:', (e as Error).message); }
+    console.log(`\nTest-case report: reports/regression-report.html + .pdf  (${ORDER.map(s => `${s}: ${count(s)}`).join(', ')})`);
   }
 }
