@@ -59,6 +59,8 @@ export default class TestCaseReporter implements Reporter {
   }
 
   onEnd(result: FullResult) {
+    // nothing executed (e.g. `--list`): keep the previous report instead of overwriting it
+    if (this.rows.size === 0) return;
     const rows: Row[] = this.cases.map(c => this.rows.get(c.id) ?? { ...c, status: 'Not run', note: 'No automated test', duration: 0, project: '', retries: 0 });
     const count = (s: Status) => rows.filter(r => r.status === s).length;
     const outDir = path.join(ROOT, 'reports');
