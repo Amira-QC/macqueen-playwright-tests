@@ -19,7 +19,7 @@ const COLOR: Record<Status, string> = {
   'Needs test data': '#0969da', Manual: '#57606a', 'Not run': '#8c959f',
 };
 
-function classify(test: TestCase, result: TestResult): { status: Status; note: string } {
+export function classify(test: TestCase, result: TestResult): { status: Status; note: string } {
   const notes = [...test.annotations, ...result.annotations];
   const find = (p: string) => notes.find(a => a.description?.startsWith(p))?.description ?? '';
   const strip = (s: string) => s.replace(/^[A-Z-]+:\s*/, '');

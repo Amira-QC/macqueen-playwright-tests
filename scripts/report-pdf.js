@@ -3,9 +3,9 @@
 const path = require('node:path');
 const { chromium } = require('@playwright/test');
 
-async function writeReportPdf(root = path.join(__dirname, '..')) {
-  const html = path.join(root, 'reports/regression-report.html');
-  const pdf = path.join(root, 'reports/regression-report.pdf');
+async function writeReportPdf(root = path.join(__dirname, '..'), htmlRel = 'reports/regression-report.html', pdfRel = 'reports/regression-report.pdf') {
+  const html = path.join(root, htmlRel);
+  const pdf = path.join(root, pdfRel);
   const browser = await chromium.launch({ channel: 'chromium' });
   try {
     const page = await browser.newPage();

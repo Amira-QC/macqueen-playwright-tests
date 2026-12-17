@@ -1,0 +1,26 @@
+/**
+ * New-design (UI Redesign) user stories covered by the revamp suite.
+ * Source: Jira project B2C, epics "UI Redesign - …" (zeidex-new.atlassian.net).
+ * `jiraStatus` is the status when the tests were written; update it when you refresh the suite.
+ * Only stories that finished development (Ready for Testing / Testing / Story UAT / Bug fixing / Done) are automated.
+ */
+export type Story = { key: string; epic: string; title: string; jiraStatus: string };
+
+export const STORIES: Story[] = [
+  { key: 'B2C-13417', epic: 'Home Screen', title: 'Web - [New Design] Home Screen', jiraStatus: 'Done' },
+  { key: 'B2C-13419', epic: 'Home Screen', title: 'Website - [New Design] Header', jiraStatus: 'Done' },
+  { key: 'B2C-13420', epic: 'Home Screen', title: 'Website - [New Design] Footer', jiraStatus: 'Done' },
+  { key: 'B2C-13421', epic: 'Home Screen', title: 'Website - [New Design] Home - Find Hotels by Destination', jiraStatus: 'Done' },
+  { key: 'B2C-13424', epic: 'Home Screen', title: 'Website - [New Design] Home - Why Book With MacQueen & App Banner', jiraStatus: 'Done' },
+  { key: 'B2C-13778', epic: 'Offers & Loyalty', title: 'Website - [New Design] Home Page - Our latest offers', jiraStatus: 'Ready for Testing' },
+  { key: 'B2C-13727', epic: 'Saved Hotels', title: 'Website - [New Design] - "Popular in Saudi Arabia"', jiraStatus: 'Done' },
+];
+
+export const JIRA_BROWSE = 'https://zeidex-new.atlassian.net/browse/';
+export type StoryKey = (typeof STORIES)[number]['key'];
+
+/** Test title: "B2C-13417 | Hero banner | the Next arrow moves to the next hotel @revamp". */
+export function story(key: StoryKey, area: string, check: string, ...tags: string[]) {
+  if (!STORIES.some(s => s.key === key)) throw new Error(`Unknown story ${key}: add it to tests/revamp/stories.ts`);
+  return [`${key} | ${area} | ${check}`, '@revamp', ...tags].join(' ');
+}

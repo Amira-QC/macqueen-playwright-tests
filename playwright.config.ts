@@ -5,6 +5,8 @@ try { process.loadEnvFile('.env'); } catch { /* no .env */ }
 
 export default defineConfig({
   testDir: './tests',
+  // the new-design suite runs on its own: npm run revamp (playwright.revamp.config.ts)
+  testIgnore: '**/revamp/**',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 1,

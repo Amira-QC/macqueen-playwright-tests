@@ -38,6 +38,32 @@ one row per test case with its status:
 
 Credentials and card data are read only from `.env`, which is git-ignored. Never commit them.
 
+## New design (revamp) suite
+
+`tests/revamp/` automates the user stories of the **UI Redesign** epics in Jira (project B2C) that finished
+development (Ready for Testing / Testing / Story UAT / Bug fixing / Done). It runs on its own, separate from
+`npm test` and the regression suite.
+
+```bash
+npm run revamp              # desktop (1440) + responsive (Pixel 7) checks
+npm run revamp:compare      # what changed since the previous run
+npm run revamp:compare -- --list                     # saved runs
+npm run revamp:compare -- <old.json> <new.json>      # compare any two runs
+npm run revamp:report       # Playwright HTML report of the last run
+```
+
+- **One test per acceptance criterion**, titled with its story key: `B2C-13417 | Hero banner | the Next arrow moves to the next hotel`.
+  Stories and their Jira status are listed in `tests/revamp/stories.ts`.
+- **Agreements from the Jira comments** (for example "Figma is the source of truth", filters coming from the admin)
+  are applied in the tests and listed at the top of each spec file.
+- **Report:** `reports/revamp/revamp-report.html` (+ `.csv`, `.pdf`), grouped by story, with a
+  **"Changes since the previous run"** section: new failures, fixed, other status changes, added and removed checks.
+- **History:** every run is saved in `reports/revamp/history/<timestamp>.json`; this is what the comparison uses.
+  `reports/` is git-ignored, so the history stays on the machine that ran the tests.
+- Story vs design vs web review notes: `docs/revamp-review.md`.
+
+To add a story: add it to `tests/revamp/stories.ts`, then write its checks with `story('B2C-xxxxx', 'Area', 'check')`.
+
 ## Structure
 ```
 pages/       Page Objects (BasePage = header/footer/popups, HomePage, SearchResultsPage, ContactPage, LoginPage)
