@@ -3,6 +3,8 @@
  * Source: Jira project B2C, epics "UI Redesign - …" (zeidex-new.atlassian.net).
  * `jiraStatus` is the status when the tests were written; update it when you refresh the suite.
  * Only stories that finished development (Ready for Testing / Testing / Story UAT / Bug fixing / Done) are automated.
+ * Web stories only ("Web" / "Website" in the title): mobile-app stories and tasks are out of scope.
+ * Figma reference: the web desktop frames and the responsive (mobile-width web) frames, never the native app frames.
  */
 export type Story = { key: string; epic: string; title: string; jiraStatus: string };
 
@@ -14,6 +16,13 @@ export const STORIES: Story[] = [
   { key: 'B2C-13424', epic: 'Home Screen', title: 'Website - [New Design] Home - Why Book With MacQueen & App Banner', jiraStatus: 'Done' },
   { key: 'B2C-13778', epic: 'Offers & Loyalty', title: 'Website - [New Design] Home Page - Our latest offers', jiraStatus: 'Ready for Testing' },
   { key: 'B2C-13727', epic: 'Saved Hotels', title: 'Website - [New Design] - "Popular in Saudi Arabia"', jiraStatus: 'Done' },
+  { key: 'B2C-13383', epic: 'Search Results', title: 'Web - [New Design] Search Results - Listing', jiraStatus: 'Testing' },
+  { key: 'B2C-13430', epic: 'Search Results', title: 'Website - [New Design] Search Results - Filters & Sort', jiraStatus: 'Story UAT' },
+  { key: 'B2C-13431', epic: 'Search Results', title: 'Website - [New Design] Search Results - Map View', jiraStatus: 'Testing' },
+  { key: 'B2C-13533', epic: 'Search Results', title: 'Website - [New Design] Search Results - Sold-out Hotel Card', jiraStatus: 'Done' },
+  { key: 'B2C-13534', epic: 'Search Results', title: 'Website - [New Design] Search Results - Hotel Rating, Price and Page States', jiraStatus: 'Done' },
+  { key: 'B2C-13679', epic: 'Search Results', title: 'Website - [New Design] Search Results - Search Section', jiraStatus: 'Done' },
+  { key: 'B2C-13744', epic: 'Search Results', title: 'Website - [New Design] Search - Validation States', jiraStatus: 'Bug fixing' },
 ];
 
 export const JIRA_BROWSE = 'https://zeidex-new.atlassian.net/browse/';

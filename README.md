@@ -41,7 +41,8 @@ Credentials and card data are read only from `.env`, which is git-ignored. Never
 ## New design (revamp) suite
 
 `tests/revamp/` automates the user stories of the **UI Redesign** epics in Jira (project B2C) that finished
-development (Ready for Testing / Testing / Story UAT / Bug fixing / Done). It runs on its own, separate from
+development (Ready for Testing / Testing / Story UAT / Bug fixing / Done). **Web stories only**: mobile-app
+stories are skipped, and Figma means the web desktop and responsive web frames. It runs on its own, separate from
 `npm test` and the regression suite.
 
 ```bash
