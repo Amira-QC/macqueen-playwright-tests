@@ -23,6 +23,14 @@ export const STORIES: Story[] = [
   { key: 'B2C-13534', epic: 'Search Results', title: 'Website - [New Design] Search Results - Hotel Rating, Price and Page States', jiraStatus: 'Done' },
   { key: 'B2C-13679', epic: 'Search Results', title: 'Website - [New Design] Search Results - Search Section', jiraStatus: 'Done' },
   { key: 'B2C-13744', epic: 'Search Results', title: 'Website - [New Design] Search - Validation States', jiraStatus: 'Bug fixing' },
+  // Hotel Details epic (B2C-13377). B2C-13682 "Hotel Details Updates" has no AC (backend changes, Done when the web stories pass).
+  { key: 'B2C-13396', epic: 'Hotel Details', title: 'Web - [New Design] Hotel Details - Header, Navigation, Location & Property Info', jiraStatus: 'Done' },
+  { key: 'B2C-13545', epic: 'Hotel Details', title: 'Web - [New Design] Hotel Details - Room Cards, Rates & Modals', jiraStatus: 'Ready for Testing' },
+  { key: 'B2C-13546', epic: 'Hotel Details', title: 'Web - [New Design] Hotel Details - Overview & Guest Reviews', jiraStatus: 'Done' },
+  { key: 'B2C-13548', epic: 'Hotel Details', title: 'Web - [New Design] Hotel Details - You Might Also Like', jiraStatus: 'Testing' },
+  { key: 'B2C-13585', epic: 'Hotel Details', title: 'Web - [New Design] Hotel Details - Photo Gallery', jiraStatus: 'Done' },
+  { key: 'B2C-13586', epic: 'Hotel Details', title: 'Web - [New Design] Hotel Details - Rooms Dates & Guests Editing', jiraStatus: 'Done' },
+  { key: 'B2C-13760', epic: 'Hotel Details', title: 'Web - [New Design] Hotel Details - Gallery', jiraStatus: 'Testing' },
 ];
 
 export const JIRA_BROWSE = 'https://zeidex-new.atlassian.net/browse/';

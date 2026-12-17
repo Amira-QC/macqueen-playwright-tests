@@ -1,6 +1,6 @@
 # New design review — story vs Figma vs web
 
-Scope: stories that finished development. Batch 1: Home epic. Batch 2: Search Results epic.
+Scope: stories that finished development. Batch 1: Home epic. Batch 2: Search Results epic. Batch 3: Hotel Details epic.
 Checked on v5.macqueen.co (desktop 1440, responsive Pixel 7) on 17 Dec 2026, against the Jira ACs, the Jira
 comments (agreements) and the Figma file "MacQueen | Linkup team".
 
@@ -53,3 +53,34 @@ Tax/VAT label pending design, results shown after the full socket response.
 
 Not automated (manual): error / offline / results-expired states, map pin interactions (zoom grouping, hover,
 responsive carousel), calendar limits (27 nights, 365 days), price histogram (behaviour still being defined).
+
+## Hotel Details (batch 3)
+
+Checked on Dubai hotels with rooms (2 nights, 2 adults, 30 days ahead), desktop 1440, on 18 Dec 2026.
+B2C-13682 "Hotel Details Updates" has no AC (backend changes; Done when the web stories pass), so it is not automated.
+
+| # | Story | Area | Story (AC) | Figma | Web | Status |
+|---|---|---|---|---|---|---|
+| 23 | B2C-13396 | Header +X counter | 3 thumbnails + X = the rest of the photos | "+44" | "+94" while the gallery has 92 photos (should be +89) | **Mismatch** |
+| 24 | B2C-13396 | Active tab | clicked tab is highlighted while scrolling (Hazem, 6 Dec) | — | the click scrolls to the section, but the previous tab often stays highlighted (seen on Location, Reviews, Amenities, Policies; not every run) | **Mismatch** (intermittent) |
+| 25 | B2C-13545 | Cancellation policy, non-refundable | "From booking – Non-refundable" + "If you cancel, change or don't show up, the full stay of [total] is charged." | same as AC | "From Wed, Dec 16, 01:20 · Cancellation fee 846.34 · Full stay charged. No refund. No-show: full stay charged." (date is in the past) | **Mismatch** |
+| 26 | B2C-13545 | Room details modal | photo counter | — | "1 photos" | **Mismatch** (minor) |
+| 27 | B2C-13546 / 13548 | Rating label | "Very good" (card scale, B2C-13534) | "Very good" | "Very Good" on the Overview, Guest reviews and You might also like (the review cards say "Very good") | **Mismatch** (minor) |
+| 28 | B2C-13546 | Reviews count in the modal | number of reviews matching the filters | "412 reviews" | "100 reviews" with no filter while the hotel has 1,007 (looks like the page size) | **Confirm** |
+| 29 | B2C-13546 | Modal filters | Guest score, Trip reason, Traveller type | — | in 2 of 5 runs the modal opened with Trip reason only (no Guest score, no Traveller type) | **Confirm** (intermittent) |
+| 30 | B2C-13586 | Room card in the guests dropdown | "Room 1 · 2 Adults · 0 Children" | — | "Room 1  2 Adults" (no separator, children hidden when 0) | **Confirm** |
+| 31 | B2C-13760 | Gallery counts | — | — | the count changes for ~2 s after opening (e.g. 95 → 92) | Note |
+| 32 | B2C-13545 | Out of scope items | strikethrough price, Tamara, rate short description are out of scope | — | all three are shown | Note (shown although out of scope) |
+| 33 | B2C-13396 | Breadcrumb | out of scope | — | shown | Note |
+| 34 | B2C-13546 | Tabs / filters | — | — | tabs show 8 options for every hotel; the modal adds "Groups" under Traveller type and lists "Friends & family 0" | Note (agreed: shown as returned by the supplier) |
+
+Agreed in comments and followed by the tests: review sort is Most recent, Highest guest rating, Lowest guest rating
+(passes now, so "Most relevant" from B2C-13852 is gone); "Any" has no count; 5 review categories;
+reviewer country and room type removed (B2C-13827); "Show all X places" opens a pop-up and is hidden when the places
+fit; the tab bar stays fixed while scrolling; You might also like: no area, distance, total price or nights, and a
+card opens the hotel with the predefined search (not the same dates).
+
+Not automated (manual or blocked): gallery reels (the hotel with reels is only in a screenshot on B2C-13760),
+gallery loading and error states, Save / Share (need sign-in and the system share sheet), Select room (checkout is
+covered by the regression suite), review "Read more" position (no answer yet). Responsive (mWeb) checks for this
+epic are not written yet.
