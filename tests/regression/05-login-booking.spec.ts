@@ -49,7 +49,11 @@ async function reachCheckout(page: Page) {
   await page.getByRole('button', { name: /Swissotel Makkah Mecca/ }).first().click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const rooms = page.getByRole('main').filter({ has: page.getByRole('heading', { name: 'Choose your room' }) }).last();
-  if (await rooms.getByRole('heading', { name: /No rooms available/ }).isVisible({ timeout: 20_000 }).catch(() => false)) {
+  // isVisible() does not wait, so wait for either a room button or the "No rooms available" heading
+  const roomButton = rooms.getByRole('button', { name: /select|reserve|book/i }).first();
+  const noRooms = rooms.getByRole('heading', { name: /No rooms available/ });
+  await expect(roomButton.or(noRooms).first()).toBeVisible({ timeout: 30_000 });
+  if (await noRooms.isVisible()) {
     blocked('No rooms available on the test hotel — choose other dates/hotel in reachCheckout()');
   }
   await rooms.getByRole('button', { name: /select|reserve|book/i }).first().click();
