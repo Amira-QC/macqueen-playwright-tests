@@ -47,9 +47,14 @@ test.describe('Search Results', () => {
   test(tc(54), async ({ resultsPage: r }) => {
     await openResults(r);
     const minBox = r.page.getByRole('textbox', { name: 'Minimum price' });
-    await minBox.fill('200');
+    const minSlider = r.page.getByRole('slider', { name: 'Minimum price' });
+    // the price range comes from the loaded hotels, so pick a value inside it (a fixed 200 gets clamped)
+    const lo = Number(await minSlider.getAttribute('aria-valuemin'));
+    const hi = Number(await r.page.getByRole('slider', { name: 'Maximum price' }).getAttribute('aria-valuemax'));
+    const target = String(Math.round(lo + (hi - lo) / 4));
+    await minBox.fill(target);
     await minBox.press('Enter');
-    await expect(r.page.getByRole('slider', { name: 'Minimum price' })).toHaveAttribute('aria-valuenow', '200');
+    await expect(minSlider).toHaveAttribute('aria-valuenow', target);
   });
 
   test(tc(55), async ({ resultsPage: r }) => {

@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures';
+import { test, expect, waitForAppReady } from '../fixtures';
 
 test.describe('Home page', () => {
   test.beforeEach(async ({ homePage }) => { await homePage.goto(); });
@@ -39,8 +39,8 @@ test.describe('Home page', () => {
   test('no console errors on load', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.reload();
-    await page.waitForLoadState('load');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await waitForAppReady(page);
     expect(errors, `JS errors:\n${errors.join('\n')}`).toEqual([]);
   });
 });

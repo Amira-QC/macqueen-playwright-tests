@@ -3,6 +3,7 @@ import { HomePage } from '../pages/HomePage';
 import { SearchResultsPage } from '../pages/SearchResultsPage';
 import { ContactPage } from '../pages/ContactPage';
 import { LoginPage } from '../pages/LoginPage';
+import { trackAppRequests } from './ready';
 
 type Pages = {
   homePage: HomePage;
@@ -24,6 +25,8 @@ export const test = base.extend<Pages>({
     });
     await use(context);
   },
+  // count the site's in-flight requests so waitForAppReady() knows when the page has really loaded
+  page: async ({ page }, use) => { trackAppRequests(page); await use(page); },
   homePage: async ({ page }, use) => { await use(new HomePage(page)); },
   resultsPage: async ({ page }, use) => { await use(new SearchResultsPage(page)); },
   contactPage: async ({ page }, use) => { await use(new ContactPage(page)); },
@@ -31,6 +34,7 @@ export const test = base.extend<Pages>({
 });
 
 export { expect } from '@playwright/test';
+export { waitForAppReady, trackAppRequests } from './ready';
 
 /** yyyy-mm-dd, N days from today. */
 export const isoDate = (daysAhead: number) => {

@@ -10,12 +10,32 @@ import type { Page } from '@playwright/test';
  * best guesses. Run them locally with .env and send back the report to tune them.
  */
 
-async function emailLogin(page: Page, email: string, password: string) {
-  await visit(page, '/en/login');
+/**
+ * Email + password login. `startUrl` lets a test keep query params such as ?redirect=.
+ * SITE BUG (Dec 2026): if Continue is clicked before the page has its push device token,
+ * POST /api/v2/verify/send goes out with an empty device_token and returns 422
+ * ("hash code field is required when agent type is mobile"); the page shows no error and stays
+ * on the e-mail step. We retry Continue (max 3 tries) and record it as a SITE-BUG note,
+ * which the report shows next to the test case.
+ */
+async function emailLogin(page: Page, email: string, password: string, startUrl = '/en/login') {
+  await visit(page, startUrl);
   await page.getByRole('button', { name: 'E-mail' }).click();
   await page.getByRole('textbox', { name: /e-?mail/i }).fill(email);
   const pwd = page.locator('input[type="password"]').first();
-  if (!(await pwd.isVisible().catch(() => false))) await page.getByRole('button', { name: 'Continue' }).click();
+  for (let attempt = 1; !(await pwd.isVisible().catch(() => false)); attempt++) {
+    const sent = page.waitForResponse(r => r.url().includes('/api/v2/verify/send') && r.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    const res = await sent;
+    if (res.ok()) break;
+    const body = (await res.text().catch(() => '')).slice(0, 150);
+    test.info().annotations.push({
+      type: 'issue',
+      description: `SITE-BUG: login Continue failed silently, verify/send returned ${res.status()} ${body} (try ${attempt}, retried)`,
+    });
+    if (attempt >= 3) throw new Error(`Login blocked: verify/send returned ${res.status()} on 3 tries: ${body}`);
+    await page.waitForTimeout(3_000); // give the page time to get its device token
+  }
   await pwd.fill(password);
   await page.getByRole('button', { name: /continue|log ?in|sign ?in/i }).last().click();
 }
@@ -29,7 +49,11 @@ async function reachCheckout(page: Page) {
   await page.getByRole('button', { name: /Swissotel Makkah Mecca/ }).first().click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const rooms = page.getByRole('main').filter({ has: page.getByRole('heading', { name: 'Choose your room' }) }).last();
-  if (await rooms.getByRole('heading', { name: /No rooms available/ }).isVisible({ timeout: 20_000 }).catch(() => false)) {
+  // isVisible() does not wait, so wait for either a room button or the "No rooms available" heading
+  const roomButton = rooms.getByRole('button', { name: /select|reserve|book/i }).first();
+  const noRooms = rooms.getByRole('heading', { name: /No rooms available/ });
+  await expect(roomButton.or(noRooms).first()).toBeVisible({ timeout: 30_000 });
+  if (await noRooms.isVisible()) {
     blocked('No rooms available on the test hotel — choose other dates/hotel in reachCheckout()');
   }
   await rooms.getByRole('button', { name: /select|reserve|book/i }).first().click();
@@ -123,8 +147,7 @@ test.describe('Login', () => {
 
   test(tc(90), async ({ page }) => {
     needsLogin();
-    await visit(page, '/en/login?redirect=/loyalty');
-    await emailLogin(page, creds.email, creds.password);
+    await emailLogin(page, creds.email, creds.password, '/en/login?redirect=/loyalty');
     await expect(page).toHaveURL(/\/loyalty/, { timeout: 20_000 });
   });
 
@@ -211,7 +234,7 @@ test.describe('Payment & booking (creates and cancels a real test booking)', () 
     needsCard();
     test.skip(!confirmationUrl, 'BLOCKED: TC-099 did not create a booking');
     await emailLogin(page, creds.email, creds.password);
-    await page.goto(confirmationUrl);
+    await visit(page, confirmationUrl);
     for (const m of [/booking (number|reference|id)/i, /Swissotel Makkah/, /total|paid/i]) await expect(page.getByText(m).first()).toBeVisible();
   });
 
@@ -236,7 +259,7 @@ test.describe('Payment & booking (creates and cancels a real test booking)', () 
     needsCard();
     test.skip(!confirmationUrl, 'BLOCKED: TC-099 did not create a booking to cancel');
     await emailLogin(page, creds.email, creds.password);
-    await page.goto(confirmationUrl);
+    await visit(page, confirmationUrl);
     await page.getByRole('button', { name: /cancel/i }).first().click();
     await page.getByRole('button', { name: /confirm|yes/i }).last().click();
     await expect(page.getByText(/cancell?ed/i).first()).toBeVisible({ timeout: 30_000 });

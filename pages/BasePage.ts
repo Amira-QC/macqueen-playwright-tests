@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { waitForAppReady } from '../fixtures/ready';
 
 /** Shared header/footer + auto-dismissal of the marketing popups that appear at random times. */
 export class BasePage {
@@ -51,10 +52,9 @@ export class BasePage {
 
   async open(path: string) {
     await this.registerPopupHandlers();
-    // 'load' can hang on slow third-party scripts; the app itself is ready after DOMContentLoaded + hydration
     await this.page.goto(path, { waitUntil: 'domcontentloaded' });
-    // wait for hydration ('load'), but don't fail if a slow third-party script delays it
-    await this.page.waitForLoadState('load', { timeout: 30_000 }).catch(() => {});
+    // fails (instead of silently going on) if the site's own requests don't finish
+    await waitForAppReady(this.page);
   }
 
   /**
