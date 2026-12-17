@@ -11,7 +11,10 @@
     "typecheck": "tsc --noEmit",
     "regression": "playwright test --grep @regression",
     "smoke": "playwright test --grep @smoke",
-    "report:pdf": "node scripts/report-pdf.js"
+    "report:pdf": "node scripts/report-pdf.js",
+    "revamp": "playwright test -c playwright.revamp.config.ts",
+    "revamp:report": "playwright show-report playwright-report-revamp",
+    "revamp:compare": "node scripts/revamp-compare.js"
   },
   "keywords": [],
   "author": "",
