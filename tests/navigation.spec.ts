@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures';
+import { test, expect, waitForAppReady } from '../fixtures';
 import { HomePage } from '../pages/HomePage';
 
 const pages = [
@@ -15,8 +15,9 @@ const pages = [
 test.describe('Navigation & static pages', () => {
   for (const { path, h1 } of pages) {
     test(`${path} responds 200 and renders H1 @smoke`, async ({ page }) => {
-      const res = await page.goto(path);
+      const res = await page.goto(path, { waitUntil: 'domcontentloaded' });
       expect(res?.status(), `${path} status`).toBe(200);
+      await waitForAppReady(page);
       await expect(page.getByRole('heading', { level: 1 }).first()).toHaveText(h1);
       await expect(page).toHaveTitle(/MacQueen/);
     });

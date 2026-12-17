@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from '../../fixtures';
 import type { Page } from '@playwright/test';
+import { waitForAppReady } from '../../fixtures/ready';
 
 /** Test cases (single source of truth: jira/test_cases.py -> jira/test_cases.json). */
 type Case = { id: string; area: string; title: string; summary: string; priority: string };
@@ -36,9 +37,9 @@ export const manual = (why: string) => test.skip(true, `MANUAL: ${why}`);
 export const blocked = (why: string) => test.skip(true, `BLOCKED: ${why}`);
 export const knownBug = (why: string) => test.fail(true, `KNOWN-BUG: ${why}`);
 
-/** Navigate and wait for hydration; tolerate slow third-party scripts delaying 'load'. */
+/** Navigate and wait until the page has really loaded (see fixtures/ready.ts). */
 export async function visit(page: Page, url: string) {
   const res = await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.waitForLoadState('load', { timeout: 30_000 }).catch(() => {});
+  await waitForAppReady(page);
   return res;
 }

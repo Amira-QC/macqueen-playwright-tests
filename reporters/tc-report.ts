@@ -35,7 +35,8 @@ function classify(test: TestCase, result: TestResult): { status: Status; note: s
     if (result.status === 'failed' || result.status === 'timedOut') return { status: 'Known bug', note: strip(bug) };
     if (result.status === 'passed') return { status: 'Failed', note: `Bug seems FIXED (check passed) — remove knownBug(): ${strip(bug)}` };
   }
-  if (result.status === 'passed') return { status: 'Passed', note: '' };
+  // a passed test can still carry a SITE-BUG note (e.g. login worked only after a retry)
+  if (result.status === 'passed') return { status: 'Passed', note: strip(find('SITE-BUG')) };
   const msg = (result.error?.message ?? result.status).replace(/\u001b\[[0-9;]*m/g, '').split('\n').slice(0, 3).join(' ');
   return { status: 'Failed', note: msg.slice(0, 300) };
 }

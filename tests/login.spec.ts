@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures';
+import { test, expect, waitForAppReady, trackAppRequests } from '../fixtures';
 
 // UI checks only — no real OTP is requested.
 test.describe('Login page', () => {
@@ -27,7 +27,9 @@ test.describe('Login page', () => {
   test('"Connect with Apple" is offered on macOS', async ({ browser }) => {
     const ctx = await browser.newContext({ userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });
     const page = await ctx.newPage();
-    await page.goto('/en/login');
+    trackAppRequests(page); // this page is not the fixture page, so start tracking here
+    await page.goto('/en/login', { waitUntil: 'domcontentloaded' });
+    await waitForAppReady(page);
     await expect(page.getByRole('button', { name: 'Connect with Apple' })).toBeVisible();
     await ctx.close();
   });
